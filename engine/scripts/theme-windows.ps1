@@ -349,6 +349,7 @@ function Get-DreamSkinThemePaths {
     Root = $fullRoot
     Active = Join-Path $fullRoot 'active-theme'
     Saved = Join-Path $fullRoot 'themes'
+    Images = Join-Path $fullRoot 'images'
     PauseFile = Join-Path $fullRoot 'paused'
     State = Join-Path $fullRoot 'state.json'
   }
@@ -426,6 +427,11 @@ function Normalize-DreamSkinThemeContract {
   if ($null -eq $Theme -or $Theme -is [string] -or $Theme -is [array]) {
     throw 'Theme contract must be a JSON object.'
   }
+  if (-not $Theme.PSObject.Properties['schemaVersion'] -or
+    $null -eq $Theme.PSObject.Properties['schemaVersion'].Value) {
+    # Themes created before the versioned contract are equivalent to v1.
+    $Theme | Add-Member -NotePropertyName schemaVersion -NotePropertyValue 1 -Force
+  }
   if (-not $Theme.PSObject.Properties['id'] -or -not $Theme.PSObject.Properties['id'].Value) {
     $Theme | Add-Member -NotePropertyName id -NotePropertyValue 'custom' -Force
   }
@@ -469,7 +475,7 @@ function Initialize-DreamSkinThemeStore {
     [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
   )
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
-  foreach ($directory in @($paths.Root, $paths.Active, $paths.Saved)) {
+  foreach ($directory in @($paths.Root, $paths.Active, $paths.Saved, $paths.Images)) {
     Ensure-DreamSkinManagedDirectory -Path $directory -Root $paths.Root
   }
   Invoke-DreamSkinThemeReplacementRecovery -Paths $paths
@@ -490,6 +496,11 @@ function Initialize-DreamSkinThemeStore {
     Copy-Item -LiteralPath $assetImage -Destination $activeImage -Force
     Assert-DreamSkinNoReparseComponents -Path $activeImage
     Assert-DreamSkinImageFile -Path $activeImage
+    $imageArchive = Join-Path $paths.Images $assetImageName
+    Assert-DreamSkinNoReparseComponents -Path $imageArchive
+    Copy-Item -LiteralPath $assetImage -Destination $imageArchive -Force
+    Assert-DreamSkinNoReparseComponents -Path $imageArchive
+    Assert-DreamSkinImageFile -Path $imageArchive
     Assert-DreamSkinNoReparseComponents -Path $activeTheme
     Copy-Item -LiteralPath (Join-Path $assetRoot 'theme.json') -Destination $activeTheme -Force
   }
@@ -559,7 +570,14 @@ function Initialize-DreamSkinThemeStore {
       }
     }
   }
-  $null = Read-DreamSkinTheme -ThemeDirectory $paths.Active
+  $activePack = Read-DreamSkinTheme -ThemeDirectory $paths.Active
+  $activeJson = Read-DreamSkinUtf8File -Path $activePack.ThemePath
+  try { $activeRaw = $activeJson | ConvertFrom-Json -ErrorAction Stop } catch { $activeRaw = $null }
+  if ($null -ne $activeRaw -and
+    -not $activeRaw.PSObject.Properties['schemaVersion']) {
+    # Migrate pre-schema themes once, preserving their image and all metadata.
+    Write-DreamSkinTheme -ThemeDirectory $paths.Active -Theme $activePack.Theme
+  }
   return $paths
 }
 
@@ -580,6 +598,7 @@ function Set-DreamSkinActiveTheme {
   $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
   Ensure-DreamSkinManagedDirectory -Path $paths.Root -Root $paths.Root
   Ensure-DreamSkinManagedDirectory -Path $paths.Active -Root $paths.Root
+  Ensure-DreamSkinManagedDirectory -Path $paths.Images -Root $paths.Root
   $source = [System.IO.Path]::GetFullPath($ImagePath)
   Assert-DreamSkinImageFile -Path $source
   $extension = [System.IO.Path]::GetExtension($source).ToLowerInvariant()
@@ -587,6 +606,7 @@ function Set-DreamSkinActiveTheme {
   try { $oldImage = (Read-DreamSkinTheme -ThemeDirectory $paths.Active).ImagePath } catch {}
   if ($null -eq $Theme) {
     $Theme = [pscustomobject]@{
+      schemaVersion = 1
       id = 'custom'
       name = '自定义主题'
       appearance = 'auto'
@@ -636,7 +656,34 @@ function Set-DreamSkinActiveTheme {
     (Test-DreamSkinThemePathWithin -Path $oldImage -Root $paths.Active)) {
     Remove-Item -LiteralPath $oldImage -Force -ErrorAction SilentlyContinue
   }
+  $imageArchive = Join-Path $paths.Images $imageName
+  Assert-DreamSkinNoReparseComponents -Path $imageArchive
+  Copy-Item -LiteralPath $target -Destination $imageArchive -Force
+  Assert-DreamSkinNoReparseComponents -Path $imageArchive
+  Assert-DreamSkinImageFile -Path $imageArchive
   return Read-DreamSkinTheme -ThemeDirectory $paths.Active
+}
+
+function Set-DreamSkinActiveThemeImage {
+  param(
+    [Parameter(Mandatory = $true)][string]$ImagePath,
+    [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin')
+  )
+  $paths = Get-DreamSkinThemePaths -StateRoot $StateRoot
+  $current = Read-DreamSkinTheme -ThemeDirectory $paths.Active
+
+  # Changing the artwork is an update to the active theme, not a request to
+  # replace its validated contract with the generic custom-theme defaults.
+  $theme = $current.Theme | ConvertTo-Json -Depth 8 | ConvertFrom-Json
+  $safeCssPath = Join-Path $paths.Active 'theme.css'
+  if (Test-Path -LiteralPath $safeCssPath -PathType Leaf) {
+    Assert-DreamSkinSafeCssFile -Path $safeCssPath
+  } else {
+    $safeCssPath = $null
+  }
+
+  return Set-DreamSkinActiveTheme -ImagePath $ImagePath -Theme $theme `
+    -SafeCssPath $safeCssPath -StateRoot $StateRoot
 }
 
 function Save-DreamSkinCurrentTheme {
@@ -698,7 +745,7 @@ function Get-DreamSkinThemeSemanticFingerprint {
     if ((Get-Item -LiteralPath $cssPath -Force).Length -gt 256KB) {
       throw 'Saved theme CSS exceeds the 256 KB limit.'
     }
-    $combined += "`0theme.css`0" + (Get-FileSha256 -LiteralPath $cssPath ).ToLowerInvariant()
+    $combined += "`0theme.css`0" + (Get-FileSha256 -LiteralPath $cssPath).ToLowerInvariant()
   }
   $licensePath = Join-Path $loaded.Directory 'LICENSE.txt'
   if (Test-Path -LiteralPath $licensePath -PathType Leaf) {
@@ -706,7 +753,7 @@ function Get-DreamSkinThemeSemanticFingerprint {
     if ((Get-Item -LiteralPath $licensePath -Force).Length -gt 64KB) {
       throw 'Saved theme license exceeds the 64 KB limit.'
     }
-    $combined += "`0LICENSE.txt`0" + (Get-FileSha256 -LiteralPath $licensePath ).ToLowerInvariant()
+    $combined += "`0LICENSE.txt`0" + (Get-FileSha256 -LiteralPath $licensePath).ToLowerInvariant()
   }
   $combinedBytes = [System.Text.Encoding]::UTF8.GetBytes($combined)
   $combinedHasher = [System.Security.Cryptography.SHA256]::Create()
@@ -883,18 +930,18 @@ function Get-DreamSkinSourceThemeIdentity {
   }
   $sourceTheme.PSObject.Properties.Remove('id')
   $themeHash = Get-DreamSkinCanonicalJsonFingerprint -Value $sourceTheme
-  $imageHash = (Get-FileSha256 -LiteralPath $LoadedTheme.ImagePath ).ToLowerInvariant()
+  $imageHash = (Get-FileSha256 -LiteralPath $LoadedTheme.ImagePath).ToLowerInvariant()
   $cssPath = Join-Path $LoadedTheme.Directory 'theme.css'
   $cssIdentity = 'absent'
   if (Test-Path -LiteralPath $cssPath -PathType Leaf) {
     Assert-DreamSkinNoReparseComponents -Path $cssPath
-    $cssIdentity = (Get-FileSha256 -LiteralPath $cssPath ).ToLowerInvariant()
+    $cssIdentity = (Get-FileSha256 -LiteralPath $cssPath).ToLowerInvariant()
   }
   $licensePath = Join-Path $LoadedTheme.Directory 'LICENSE.txt'
   $licenseIdentity = 'absent'
   if (Test-Path -LiteralPath $licensePath -PathType Leaf) {
     Assert-DreamSkinNoReparseComponents -Path $licensePath
-    $licenseIdentity = (Get-FileSha256 -LiteralPath $licensePath ).ToLowerInvariant()
+    $licenseIdentity = (Get-FileSha256 -LiteralPath $licensePath).ToLowerInvariant()
   }
   $identity = "dreamskin-source-theme-fallback/1`0theme.json`0$themeHash" +
     "`0image`0$imageHash`0theme.css`0$cssIdentity`0LICENSE.txt`0$licenseIdentity"
@@ -938,7 +985,7 @@ function Get-DreamSkinThemeRuntimeContentFingerprint {
     if ((Get-Item -LiteralPath $cssPath -Force).Length -gt 256KB) {
       throw 'Theme CSS exceeds the 256 KB limit.'
     }
-    $cssIdentity = (Get-FileSha256 -LiteralPath $cssPath ).ToLowerInvariant()
+    $cssIdentity = (Get-FileSha256 -LiteralPath $cssPath).ToLowerInvariant()
   }
   $identity = "dreamskin-runtime-theme/1`0theme.json`0$themeHash`0image`0$imageHash`0theme.css`0$cssIdentity"
   $identityBytes = [System.Text.Encoding]::UTF8.GetBytes($identity)
@@ -2258,17 +2305,25 @@ function Show-DreamSkinOperationUi {
 function Invoke-DreamSkinLiveRemove {
   param(
     [string]$StateRoot = (Join-Path $env:LOCALAPPDATA 'CodexDreamSkin'),
-    [int]$TimeoutMs = 8000
+    [int]$TimeoutMs = 8000,
+    [string]$PauseNoSessionMessage = '没有可连接的活动会话；已记录暂停，当前窗口可能仍显示皮肤。',
+    [string]$PauseSucceededMessage = '皮肤已暂停',
+    [string]$PauseFailedMessage = '已记录暂停，但卸下当前皮肤失败；可重试暂停或完全恢复。'
   )
   if ($TimeoutMs -lt 250 -or $TimeoutMs -gt 120000) {
     throw "Invalid live-remove timeout: $TimeoutMs"
+  }
+  foreach ($message in @($PauseNoSessionMessage, $PauseSucceededMessage, $PauseFailedMessage)) {
+    if ([string]::IsNullOrWhiteSpace($message) -or $message.Length -gt 240 -or $message -match "[\r\n]") {
+      throw 'Invalid live-remove message.'
+    }
   }
   $session = Get-DreamSkinLiveSessionContext -StateRoot $StateRoot
   if ($null -eq $session) {
     return [pscustomobject]@{
       Attempted = $false
       Removed = $false
-      Message = '没有可连接的活动会话；已记录暂停，当前窗口可能仍显示皮肤。'
+      Message = $PauseNoSessionMessage
     }
   }
 
@@ -2292,21 +2347,21 @@ function Invoke-DreamSkinLiveRemove {
   if ($removal.ExitCode -eq 0) {
     if ($token) {
       $null = Show-DreamSkinOperationUi -Session $session -Phase finish -Token $token `
-        -UiState success -Message '皮肤已暂停' -TimeoutMs 1500
+        -UiState success -Message $PauseSucceededMessage -TimeoutMs 1500
     }
     return [pscustomobject]@{
       Attempted = $true
       Removed = $true
-      Message = '皮肤已暂停'
+      Message = $PauseSucceededMessage
     }
   }
   if ($token) {
     $null = Show-DreamSkinOperationUi -Session $session -Phase finish -Token $token `
-      -UiState error -Message '暂停失败，请重试' -TimeoutMs 1500
+      -UiState error -Message $PauseFailedMessage -TimeoutMs 1500
   }
   return [pscustomobject]@{
     Attempted = $true
     Removed = $false
-    Message = '已记录暂停，但卸下当前皮肤失败；可重试暂停或完全恢复。'
+    Message = $PauseFailedMessage
   }
 }
