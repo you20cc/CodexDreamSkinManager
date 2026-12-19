@@ -1,5 +1,5 @@
 /* Canonical cross-platform skin. Run tools/sync-runtime-assets.mjs after editing. */
-@layer dreamskin-accessibility, dreamskin-community;
+@layer dreamskin-accessibility, dreamskin-appearance, dreamskin-community;
 
 :root[data-dream-skin="active"] {
   color-scheme: dark !important;
@@ -31,36 +31,42 @@
   --ds-art-position: var(--dream-art-position, var(--dream-skin-art-position, var(--ds-focus-x) var(--ds-focus-y)));
   --ds-safe-side: left;
   --ds-hero-scrim: linear-gradient(90deg,
-    rgb(var(--ds-bg-rgb) / .90) 0%,
-    rgb(var(--ds-bg-rgb) / .76) 50%,
-    rgb(var(--ds-bg-rgb) / .18) 84%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .90)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .76)) 50%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .18)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(90deg,
-    rgb(var(--ds-bg-rgb) / .56) 0%,
-    rgb(var(--ds-bg-rgb) / .36) 48%,
-    rgb(var(--ds-bg-rgb) / .12) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .56)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .36)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
   --ds-task-fade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / .10) 0%,
-    rgb(var(--ds-bg-rgb) / .18) 32%,
-    rgb(var(--ds-bg-rgb) / .76) 68%,
-    rgb(var(--ds-bg-rgb) / 1) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .18)) 32%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .76)) 68%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, 1)) 100%);
   --ds-task-full-veil: linear-gradient(
-    rgb(var(--ds-bg-rgb) / .10),
-    rgb(var(--ds-bg-rgb) / .10));
-  --ds-immersive-edge: rgb(var(--ds-bg-rgb) / .40);
-  --ds-immersive-mid: rgb(var(--ds-bg-rgb) / .26);
-  --ds-immersive-far: rgb(var(--ds-bg-rgb) / .16);
-  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / .46);
-  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / .70);
-  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / .28);
-  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / .44);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)));
+  --ds-immersive-edge: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .40));
+  --ds-immersive-mid: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .26));
+  --ds-immersive-far: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .16));
+  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .46));
+  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .70));
+  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .28));
+  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .44));
   --ds-immersive-composer-solid: color-mix(in srgb,
     rgb(var(--ds-panel-2-rgb)) 88%,
     rgb(var(--ds-muted-rgb)) 12%);
   --ds-immersive-line: rgb(var(--ds-muted-rgb) / .42);
-  --ds-task-immersive-edge: rgb(var(--ds-bg-rgb) / .82);
-  --ds-task-immersive-mid: rgb(var(--ds-bg-rgb) / .74);
-  --ds-task-immersive-far: rgb(var(--ds-bg-rgb) / .60);
+  --ds-task-immersive-edge: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .82));
+  --ds-task-immersive-mid: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .74));
+  --ds-task-immersive-far: rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .60));
+  --ds-window-home-scrim: linear-gradient(90deg in oklab,
+    var(--ds-immersive-sidebar), var(--ds-immersive-edge) 30%,
+    var(--ds-immersive-mid) 76%, var(--ds-immersive-far));
+  --ds-window-thread-scrim: linear-gradient(90deg in oklab,
+    var(--ds-task-immersive-sidebar), var(--ds-task-immersive-edge) 30%,
+    var(--ds-task-immersive-mid) 76%, var(--ds-task-immersive-far));
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"] {
@@ -81,34 +87,34 @@ html[data-dream-skin="active"][data-dream-shell="light"] {
   --ds-highlight-rgb: var(--ds-secondary-rgb);
   --ds-on-accent: rgb(var(--ds-panel-rgb) / 1);
   --ds-hero-scrim: linear-gradient(90deg,
-    rgb(var(--ds-panel-rgb) / .96) 0%,
-    rgb(var(--ds-panel-rgb) / .82) 50%,
-    rgb(var(--ds-panel-rgb) / .20) 84%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .96)) 0%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .82)) 50%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .20)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(90deg,
-    rgb(var(--ds-bg-rgb) / .68) 0%,
-    rgb(var(--ds-bg-rgb) / .40) 48%,
-    rgb(var(--ds-bg-rgb) / .12) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .40)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
   --ds-task-fade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / .08) 0%,
-    rgb(var(--ds-bg-rgb) / .22) 34%,
-    rgb(var(--ds-bg-rgb) / .78) 70%,
-    rgb(var(--ds-bg-rgb) / 1) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .08)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .22)) 34%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .78)) 70%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, 1)) 100%);
   --ds-task-full-veil: linear-gradient(
-    rgb(var(--ds-panel-rgb) / .10),
-    rgb(var(--ds-panel-rgb) / .10));
-  --ds-immersive-edge: rgb(var(--ds-panel-rgb) / .44);
-  --ds-immersive-mid: rgb(var(--ds-panel-rgb) / .28);
-  --ds-immersive-far: rgb(var(--ds-panel-rgb) / .14);
-  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / .48);
-  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / .72);
-  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / .34);
-  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / .46);
-  --ds-immersive-composer-solid: rgb(var(--ds-panel-rgb) / .74);
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .10)),
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .10)));
+  --ds-immersive-edge: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .44));
+  --ds-immersive-mid: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .28));
+  --ds-immersive-far: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .14));
+  --ds-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .48));
+  --ds-task-immersive-sidebar: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .72));
+  --ds-immersive-chrome: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .34));
+  --ds-immersive-composer: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .46));
+  --ds-immersive-composer-solid: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .74));
   --ds-immersive-line: rgb(var(--ds-accent-rgb) / .24);
-  --ds-task-immersive-edge: rgb(var(--ds-panel-rgb) / .86);
-  --ds-task-immersive-mid: rgb(var(--ds-panel-rgb) / .78);
-  --ds-task-immersive-far: rgb(var(--ds-panel-rgb) / .66);
+  --ds-task-immersive-edge: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .86));
+  --ds-task-immersive-mid: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .78));
+  --ds-task-immersive-far: rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .66));
 }
 
 /* Native token surfaces (dropdown/popover) resolve from Codex's own
@@ -139,89 +145,130 @@ html[data-dream-skin="active"]:is([data-dream-art-safe="right"], [data-dream-art
   --ds-safe-side: right;
   --ds-art-position: 0% var(--ds-focus-y);
   --ds-hero-scrim: linear-gradient(270deg,
-    rgb(var(--ds-bg-rgb) / .90) 0%,
-    rgb(var(--ds-bg-rgb) / .76) 50%,
-    rgb(var(--ds-bg-rgb) / .18) 84%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .90)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .76)) 50%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .18)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(270deg,
-    rgb(var(--ds-bg-rgb) / .56) 0%,
-    rgb(var(--ds-bg-rgb) / .36) 48%,
-    rgb(var(--ds-bg-rgb) / .12) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .56)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .36)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-art-safe="right"], [data-dream-art-safe-area="right"]) {
   --ds-hero-scrim: linear-gradient(270deg,
-    rgb(var(--ds-panel-rgb) / .96) 0%,
-    rgb(var(--ds-panel-rgb) / .82) 50%,
-    rgb(var(--ds-panel-rgb) / .20) 84%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .96)) 0%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .82)) 50%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .20)) 84%,
     transparent 100%);
   --ds-task-shade: linear-gradient(270deg,
-    rgb(var(--ds-bg-rgb) / .68) 0%,
-    rgb(var(--ds-bg-rgb) / .40) 48%,
-    rgb(var(--ds-bg-rgb) / .12) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .40)) 48%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .12)) 100%);
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="center"], [data-dream-art-safe-area="center"]) {
   --ds-safe-side: center;
   --ds-hero-scrim: linear-gradient(90deg,
     transparent 0%,
-    rgb(var(--ds-bg-rgb) / .68) 25%,
-    rgb(var(--ds-bg-rgb) / .78) 50%,
-    rgb(var(--ds-bg-rgb) / .68) 75%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 25%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .78)) 50%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .68)) 75%,
     transparent 100%);
   --ds-task-shade: radial-gradient(ellipse at center,
-    rgb(var(--ds-bg-rgb) / .48) 0%,
-    rgb(var(--ds-bg-rgb) / .30) 52%,
-    rgb(var(--ds-bg-rgb) / .10) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .48)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .30)) 52%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)) 100%);
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-art-safe="center"], [data-dream-art-safe-area="center"]) {
   --ds-hero-scrim: linear-gradient(90deg,
     transparent 0%,
-    rgb(var(--ds-panel-rgb) / .72) 25%,
-    rgb(var(--ds-panel-rgb) / .88) 50%,
-    rgb(var(--ds-panel-rgb) / .72) 75%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .72)) 25%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .88)) 50%,
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .72)) 75%,
     transparent 100%);
   --ds-task-shade: radial-gradient(ellipse at center,
-    rgb(var(--ds-bg-rgb) / .58) 0%,
-    rgb(var(--ds-bg-rgb) / .34) 52%,
-    rgb(var(--ds-bg-rgb) / .10) 100%);
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .58)) 0%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .34)) 52%,
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .10)) 100%);
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="none"], [data-dream-art-safe-area="none"]) {
   --ds-safe-side: none;
   --ds-hero-scrim: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / .34),
-    rgb(var(--ds-bg-rgb) / .20));
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .34)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .20)));
   --ds-task-shade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / .28),
-    rgb(var(--ds-bg-rgb) / .14));
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .28)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .14)));
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-art-safe="none"], [data-dream-art-safe-area="none"]) {
   --ds-hero-scrim: linear-gradient(180deg,
-    rgb(var(--ds-panel-rgb) / .46),
-    rgb(var(--ds-panel-rgb) / .28));
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .46)),
+    rgb(var(--ds-panel-rgb) / var(--ds-art-panel-alpha, .28)));
   --ds-task-shade: linear-gradient(180deg,
-    rgb(var(--ds-bg-rgb) / .34),
-    rgb(var(--ds-bg-rgb) / .16));
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .34)),
+    rgb(var(--ds-bg-rgb) / var(--ds-art-bg-alpha, .16)));
 }
 
 html[data-dream-skin="active"] body {
   background: var(--ds-bg) !important;
   color: var(--ds-text) !important;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif !important;
 }
 
 html[data-dream-skin="active"] body::before {
   content: none;
 }
 
+/* Keep the wallpaper mounted through SPA route swaps. Animate the fixed scrims
+   so the page tree and wallpaper stay out of the per-frame transition work. */
+html[data-dream-skin="active"][data-dream-art-wide="true"] body {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ds-window-home-scrim);
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ds-window-thread-scrim);
+  opacity: 0;
+  transform: scale(1.015);
+  will-change: opacity, transform;
+  transition: opacity .18s cubic-bezier(.22, 1, .36, 1),
+    transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"][data-dream-route="thread"] body::before {
+  opacity: 0;
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"][data-dream-route="thread"] body::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
 html[data-dream-skin="active"] aside.app-shell-left-panel {
   background:
     linear-gradient(180deg,
-      rgb(var(--ds-panel-rgb) / .98),
-      rgb(var(--ds-bg-rgb) / .96)) !important;
+      rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .98)),
+      rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .96))) !important;
   border: 1px solid var(--ds-line) !important;
   border-left: 0 !important;
   border-radius: 0 16px 16px 0 !important;
@@ -231,6 +278,20 @@ html[data-dream-skin="active"] aside.app-shell-left-panel {
 }
 
 html[data-dream-skin="active"] aside.app-shell-left-panel nav { background: transparent !important; }
+
+/* 26.930 adds native paint behind both skin scrims. Clear these structural
+   surfaces so the wallpaper remains visible without weakening text contrast. */
+html[data-dream-skin="active"] [data-app-shell-page-surface="true"],
+html[data-dream-skin="active"] aside.app-shell-left-panel .sidebar-navigation {
+  background: transparent !important;
+}
+
+/* Newer macOS shells paint a native window backdrop above the body wallpaper.
+   Clear its paint only; keep the native stacking, geometry and hit testing. */
+html[data-dream-skin="active"] .macos-window-backdrop,
+html[data-dream-skin="active"] [data-app-shell-surface-backing] {
+  background: transparent !important;
+}
 
 html[data-dream-skin="active"] aside.app-shell-left-panel button,
 html[data-dream-skin="active"] aside.app-shell-left-panel a {
@@ -254,7 +315,7 @@ html[data-dream-skin="active"] aside.app-shell-left-panel svg:not([style^="color
   color: rgb(var(--ds-muted-rgb) / .96) !important;
 }
 
-html[data-dream-skin="active"] aside.app-shell-left-panel button:hover,
+html[data-dream-skin="active"] aside.app-shell-left-panel button:not([data-interactive-row-button]):hover,
 html[data-dream-skin="active"] aside.app-shell-left-panel a:hover {
   background: rgb(var(--ds-accent-rgb) / .09) !important;
   color: var(--ds-text) !important;
@@ -282,7 +343,7 @@ html[data-dream-skin="active"] aside.app-shell-left-panel button[aria-label^="�
 }
 
 html[data-dream-skin="active"] aside.app-shell-left-panel [class~="bg-token-list-hover-background"],
-html[data-dream-skin="active"] aside.app-shell-left-panel [aria-current="page"] {
+html[data-dream-skin="active"] aside.app-shell-left-panel [aria-current="page"]:not([data-interactive-row-button]) {
   background: rgb(var(--ds-accent-rgb) / .12) !important;
   border: 1px solid rgb(var(--ds-accent-rgb) / .22) !important;
   box-shadow: 0 4px 16px rgb(var(--ds-bg-rgb) / .12) !important;
@@ -305,6 +366,14 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
   box-shadow: -8px 0 28px rgb(var(--ds-bg-rgb) / .18) !important;
 }
 
+/* The route wrapper is reused while Codex swaps Home and Thread. Keep its
+   surface clear for the entire wide-art session so the wallpaper layer never
+   drops to the solid base color for one frame. */
+html[data-dream-skin="active"][data-dream-art-wide="true"]
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) {
+  background: transparent !important;
+}
+
 html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"]))::before {
   content: "";
   position: absolute;
@@ -314,7 +383,7 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
   background-image: var(--ds-task-fade), var(--ds-task-shade), var(--dream-skin-art);
   background-repeat: no-repeat;
   background-position: center, center, var(--ds-art-position);
-  background-size: 100% 100%, 100% 100%, cover;
+  background-size: 100% 100%, 100% 100%, var(--ds-art-size, cover);
   opacity: .78;
 }
 
@@ -325,7 +394,7 @@ html[data-dream-skin="active"][data-dream-shell="light"] main:is(.main-surface, 
 html[data-dream-skin="active"]:is([data-dream-art-wide="true"], [data-dream-art-aspect="wide"], [data-dream-art-aspect="ultrawide"])
   main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"]))::before {
   background-position: center, center, var(--ds-art-position);
-  background-size: 100% 100%, 100% 100%, cover;
+  background-size: 100% 100%, 100% 100%, var(--ds-art-size, cover);
 }
 
 /* Studio's full mode keeps the task artwork at normal strength with only the
@@ -337,7 +406,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art
   height: auto;
   background-image: var(--ds-task-full-veil), var(--dream-skin-art);
   background-position: center, var(--ds-art-position);
-  background-size: 100% 100%, cover;
+  background-size: 100% 100%, var(--ds-art-size, cover);
   opacity: 1;
 }
 
@@ -347,44 +416,39 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
   height: auto;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"])) body {
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) body {
   background-image: var(--dream-skin-art) !important;
   background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-size: var(--ds-art-size, cover) !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"])) body {
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) body {
   background-image: var(--dream-skin-art) !important;
   background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-size: var(--ds-art-size, cover) !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   aside.app-shell-left-panel {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-sidebar),
-    var(--ds-immersive-edge) 100%) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   aside.app-shell-left-panel::after {
   background: transparent !important;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-edge),
-    var(--ds-immersive-mid) 64%,
-    var(--ds-immersive-far)) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -395,11 +459,9 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art
   content: none;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   aside.app-shell-left-panel {
-  background: linear-gradient(90deg,
-    var(--ds-task-immersive-sidebar),
-    var(--ds-task-immersive-edge) 100%) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -408,17 +470,14 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 
 /* Native sidebar resize chrome inherits the sidebar background and extends
    20px into the main surface. Keeping it clear preserves one continuous image. */
-html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   aside.app-shell-left-panel::after {
   background: transparent !important;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) {
-  background: linear-gradient(90deg,
-    var(--ds-task-immersive-edge),
-    var(--ds-task-immersive-mid) 64%,
-    var(--ds-task-immersive-far)) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -429,7 +488,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
   content: none;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
   :is(.composer-surface-chrome, [class*="_ComposerLayoutRoot_"], [data-composer-surface-variant][data-composer-radius-variant]) {
   background: var(--ds-immersive-composer-solid) !important;
   border: 0 !important;
@@ -440,8 +499,8 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
   backdrop-filter: none !important;
 }
 
-html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]))
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]))
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   background: transparent !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
@@ -449,7 +508,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"], [data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) [class*="_markdown"] {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) {
   color: var(--ds-text) !important;
   text-shadow:
     0 1px 2px rgb(var(--ds-bg-rgb) / .82),
@@ -457,7 +516,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"], [data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) [class*="_markdown"] {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) {
   text-shadow:
     0 1px 2px rgb(var(--ds-panel-rgb) / .92),
     0 0 10px rgb(var(--ds-panel-rgb) / .72);
@@ -468,7 +527,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="banner"], [data-dream-a
   inset: 0 0 auto;
   height: clamp(280px, 46vh, 520px);
   background-position: center top, center top, var(--ds-art-position);
-  background-size: 100% 100%, 100% 100%, cover;
+  background-size: 100% 100%, 100% 100%, var(--ds-art-size, cover);
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"]):is([data-dream-art-wide="true"], [data-dream-art-aspect="wide"], [data-dream-art-aspect="ultrawide"])
@@ -476,7 +535,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="banner"], [data-dream-a
   inset: 0;
   height: auto;
   background-position: center, center, var(--ds-art-position);
-  background-size: 100% 100%, 100% 100%, cover;
+  background-size: 100% 100%, 100% 100%, var(--ds-art-size, cover);
 }
 
 html[data-dream-skin="active"]:is([data-dream-task-mode="off"], [data-dream-art-task-mode="off"])
@@ -484,7 +543,7 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="off"], [data-dream-art-
   content: none;
 }
 
-html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > :not(header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])) {
+html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > :not(header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])) {
   position: relative;
   z-index: 1;
 }
@@ -514,19 +573,19 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
 
 html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])
   div[class~="bg-token-main-surface-primary"][class~="border-l"] {
-  background: rgb(var(--ds-panel-rgb) / .62) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .62)) !important;
   backdrop-filter: blur(10px) saturate(106%) !important;
 }
 
 html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) article {
   border: 1px solid rgb(var(--ds-muted-rgb) / .12);
-  background: rgb(var(--ds-panel-rgb) / .44);
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .44));
   box-shadow: 0 8px 24px rgb(var(--ds-bg-rgb) / .10);
   backdrop-filter: blur(7px) saturate(105%);
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) article {
-  background: rgb(var(--ds-panel-rgb) / .72);
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .72));
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]
@@ -535,16 +594,16 @@ html[data-dream-skin="active"][data-dream-shell="light"] [role="main"]:has([data
   text-shadow: none;
 }
 
-html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   /* Preserve Codex's native fixed header geometry and side-panel controls. */
-  background: rgb(var(--ds-panel-rgb) / .90) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .90)) !important;
   border-bottom: 1px solid var(--ds-line) !important;
   backdrop-filter: blur(14px) saturate(108%) !important;
 }
 
 /* Decorative chrome lives on the native shell; no injected positioning host is needed. */
 html[data-dream-skin="active"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::before {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::before {
   content: none;
   position: absolute;
   left: 22px;
@@ -562,7 +621,7 @@ html[data-dream-skin="active"]
 }
 
 html[data-dream-skin="active"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::after {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::after {
   content: none;
   position: absolute;
   right: 84px;
@@ -595,9 +654,9 @@ html[data-dream-skin="active"]
 }
 
 html[data-dream-skin="active"][data-dream-shell="light"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::before,
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::before,
 html[data-dream-skin="active"][data-dream-shell="light"]
-  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"])::after {
+  main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not(:has([role="main"])) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"])::after {
   text-shadow: none;
 }
 
@@ -605,7 +664,7 @@ html[data-dream-skin="active"][data-dream-shell="light"]
 html[data-dream-skin="active"][data-dream-shell="dark"]
   :is([class~="group/application-menu-top-bar"], [class*="_ApplicationMenuTopBar_"]) {
   color: var(--ds-text) !important;
-  background: rgb(var(--ds-panel-rgb) / .38) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .38)) !important;
   border-bottom: 1px solid var(--ds-line) !important;
   box-shadow:
     0 1px 14px rgb(var(--ds-bg-rgb) / .28),
@@ -625,16 +684,15 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
 }
 
 html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) {
-  --thread-content-max-width: min(1180px, calc(100cqw - 44px)) !important;
   overflow-x: hidden !important;
 }
 
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child {
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) {
   min-height: 100% !important;
   padding-top: 15px !important;
 }
 
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child {
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child {
   flex: 0 0 440px !important;
   min-height: 440px !important;
   align-items: flex-start !important;
@@ -649,19 +707,19 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > di
    (see #244). Override with higher specificity only when that new slot is
    present, so pre-26.721 layouts are untouched. */
 html[data-dream-skin="active"]
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child:has(> .home-banners) {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])):has(> .home-banners) {
   min-height: 0 !important;
   padding-top: 0 !important;
 }
 
 html[data-dream-skin="active"]
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child:has(> .home-banners) > .home-banners {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])):has(> .home-banners) > .home-banners {
   flex: 0 1 auto !important;
   min-height: 0 !important;
 }
 
 html[data-dream-skin="active"]
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child:has(> .home-banners) > .home-banners > div:first-child {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])):has(> .home-banners) > .home-banners > div:first-child {
   height: auto !important;
   min-height: 0 !important;
   border: 0 !important;
@@ -671,7 +729,7 @@ html[data-dream-skin="active"]
 }
 
 html[data-dream-skin="active"]
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child:has(> .home-banners) > .home-banners > div:first-child::before {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])):has(> .home-banners) > .home-banners > div:first-child::before {
   content: none !important;
 }
 
@@ -682,7 +740,7 @@ html[data-dream-skin="active"]
    is dormant rather than misrendered. Left as-is pending a real fixture of
    the new nested shape; the critical content-invisible bug is the block
    above this one. */
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child {
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child {
   position: relative !important;
   isolation: isolate;
   width: calc(100% - 44px) !important;
@@ -698,11 +756,11 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > di
   background-image: var(--dream-skin-art) !important;
   background-repeat: no-repeat !important;
   background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-size: var(--ds-art-size, cover) !important;
   box-shadow: 0 16px 38px rgb(var(--ds-bg-rgb) / .30) !important;
 }
 
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child::before {
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -714,25 +772,25 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > di
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="right"], [data-dream-art-safe-area="right"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child::before {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child::before {
   inset: 0 0 0 auto;
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="center"], [data-dream-art-safe-area="center"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child::before {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child::before {
   inset: 0 14%;
   width: auto;
   border-radius: 0;
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="none"], [data-dream-art-safe-area="none"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child::before {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child::before {
   inset: 0;
   width: auto;
   border-radius: 21px;
 }
 
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child {
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:first-child {
   position: relative;
   z-index: 1;
   height: 100%;
@@ -742,30 +800,28 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > di
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="right"], [data-dream-art-safe-area="right"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:first-child {
   justify-content: flex-end !important;
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="center"], [data-dream-art-safe-area="center"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:first-child {
   justify-content: center !important;
 }
 
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child {
-  width: min(46%, 520px) !important;
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:first-child > div:first-child {
   align-items: flex-start !important;
   gap: 0 !important;
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="right"], [data-dream-art-safe-area="right"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:first-child > div:first-child {
   align-items: flex-end !important;
   text-align: right !important;
 }
 
 html[data-dream-skin="active"]:is([data-dream-art-safe="center"], [data-dream-art-safe-area="center"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child {
-  width: min(58%, 640px) !important;
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:first-child > div:first-child {
   align-items: center !important;
   text-align: center !important;
 }
@@ -799,7 +855,8 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) [dat
   content: var(--dream-skin-tagline, "把喜欢的画面变成可交互的 Codex 工作台。");
   display: block;
   margin-top: 13px;
-  color: rgb(var(--ds-text-rgb) / .76);
+  color: currentColor;
+  opacity: .76;
   font-size: 13px;
   line-height: 1.5;
   font-weight: 500;
@@ -825,7 +882,7 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) [dat
   opacity: .86;
 }
 
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:nth-child(2) {
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:nth-child(2) {
   left: 14px !important;
   right: 14px !important;
   top: 100% !important;
@@ -843,7 +900,7 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) .gro
   text-align: center !important;
   border: 1px solid rgb(var(--ds-muted-rgb) / .18) !important;
   border-radius: 18px !important;
-  background: rgb(var(--ds-panel-rgb) / .90) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .90)) !important;
   color: var(--ds-text) !important;
   font-weight: 600 !important;
   line-height: 1.45 !important;
@@ -855,7 +912,7 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) .gro
     border-color .18s cubic-bezier(.22, 1, .36, 1) !important;
 }
 
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) .group\/home-suggestions button [class~="text-token-text-primary"] {
+html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) .group\/home-suggestions button :is([class~="text-token-text-primary"], [class~="text-default"]) {
   color: var(--ds-text) !important;
 }
 
@@ -897,7 +954,7 @@ html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerL
   overflow: visible !important;
   border: 1px solid rgb(var(--ds-muted-rgb) / .18) !important;
   border-radius: 22px !important;
-  background: rgb(var(--ds-panel-rgb) / .94) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .94)) !important;
   box-shadow: 0 10px 28px rgb(var(--ds-bg-rgb) / .24) !important;
   backdrop-filter: blur(16px) saturate(108%) !important;
 }
@@ -930,7 +987,7 @@ html[data-dream-skin="active"] [data-codex-composer-root][data-composer-placemen
    Match its surface to the public composer without affecting task routes. */
 html[data-dream-skin="active"] [data-codex-composer-root][data-composer-placement="home"]
   [data-composer-home-utility-bar-position="above"] {
-  background: rgb(var(--ds-panel-rgb) / .94) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .94)) !important;
   border: 1px solid rgb(var(--ds-muted-rgb) / .18) !important;
   border-bottom: 0 !important;
   border-radius: 22px 22px 0 0 !important;
@@ -945,8 +1002,8 @@ html[data-dream-skin="active"] [data-codex-composer-root][data-composer-placemen
 html[data-dream-skin="active"]:not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]))) [data-ds-part="sidebar"] {
   background:
     linear-gradient(180deg,
-      rgb(var(--ds-panel-rgb) / .98),
-      rgb(var(--ds-bg-rgb) / .96)) !important;
+      rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .98)),
+      rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .96))) !important;
   border: 1px solid var(--ds-line) !important;
   color: var(--ds-text) !important;
   box-shadow: 10px 0 30px rgb(var(--ds-bg-rgb) / .22) !important;
@@ -976,7 +1033,7 @@ html[data-dream-skin="active"]:not(:has(main:is(.main-surface, [data-app-shell-m
   background-image: var(--ds-task-fade), var(--ds-task-shade), var(--dream-skin-art);
   background-repeat: no-repeat;
   background-position: center, center, var(--ds-art-position);
-  background-size: 100% 100%, 100% 100%, cover;
+  background-size: 100% 100%, 100% 100%, var(--ds-art-size, cover);
   opacity: .78;
 }
 
@@ -993,7 +1050,7 @@ html[data-dream-skin="active"]:not(:has(main:is(.main-surface, [data-app-shell-m
   overflow: visible !important;
   border: 1px solid rgb(var(--ds-muted-rgb) / .18) !important;
   border-radius: 22px !important;
-  background: rgb(var(--ds-panel-rgb) / .94) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .94)) !important;
   box-shadow: 0 10px 28px rgb(var(--ds-bg-rgb) / .24) !important;
   backdrop-filter: blur(16px) saturate(108%) !important;
 }
@@ -1006,7 +1063,7 @@ html[data-dream-skin="active"][data-dream-art-wide="true"]:not(:has(main:is(.mai
   body:has([data-ds-part="main"], [data-ds-part="home"]) {
   background-image: var(--dream-skin-art) !important;
   background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-size: var(--ds-art-size, cover) !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
@@ -1041,42 +1098,37 @@ html[data-dream-skin="active"][data-dream-art-wide="true"]:not(:has(main:is(.mai
 
 /* A wide image can carry the home screen too. The native hero remains live,
    but the artwork is painted once on the window instead of repeated in a card. */
-html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"]) body {
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) body {
   background-image: var(--dream-skin-art) !important;
   background-position: var(--ds-art-position) !important;
-  background-size: cover !important;
+  background-size: var(--ds-art-size, cover) !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
-html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"])
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])
   aside.app-shell-left-panel {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-sidebar),
-    var(--ds-immersive-edge) 100%) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
-html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) [role="main"])
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])
   aside.app-shell-left-panel::after {
   background: transparent !important;
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"]) {
-  background: linear-gradient(90deg,
-    var(--ds-immersive-edge),
-    var(--ds-immersive-mid) 64%,
-    var(--ds-immersive-far)) !important;
+  background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"])
-  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   background: transparent !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
@@ -1084,7 +1136,7 @@ html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])
-  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) {
+  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) {
   color: var(--ds-text) !important;
   text-shadow:
     0 1px 2px rgb(var(--ds-bg-rgb) / .86),
@@ -1092,7 +1144,7 @@ html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])
-  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [class*="_Header_"]) svg {
+  > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]) svg {
   color: rgb(var(--ds-muted-rgb) / .96) !important;
   filter: drop-shadow(0 1px 2px rgb(var(--ds-bg-rgb) / .72));
 }
@@ -1105,7 +1157,7 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -1113,13 +1165,13 @@ html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"])
-  [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child::before {
+  [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child::before {
   content: none !important;
 }
 
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"])
   [role="main"]:has([data-testid="home-icon"]) .group\/home-suggestions button {
-  background: rgb(var(--ds-panel-rgb) / .56) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .56)) !important;
   box-shadow:
     0 8px 22px rgb(var(--ds-bg-rgb) / .16),
     inset 0 0 0 1px rgb(var(--ds-muted-rgb) / .20) !important;
@@ -1162,7 +1214,7 @@ html[data-dream-skin="active"] :is([class*="_homeUtilityBar_"], [class*="_Compos
   margin-inline: 0 !important;
   padding-inline: 18px !important;
   border-radius: 22px 22px 0 0 !important;
-  background: rgb(var(--ds-panel-rgb) / .94) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .94)) !important;
   box-shadow:
     inset 1px 0 rgb(var(--ds-muted-rgb) / .18),
     inset -1px 0 rgb(var(--ds-muted-rgb) / .18),
@@ -1173,7 +1225,7 @@ html[data-dream-skin="active"] :is([class*="_homeUtilityBar_"], [class*="_Compos
 html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]):has(:is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"]))
   :is(.composer-surface-chrome, [class*="_ComposerLayoutRoot_"], [data-composer-surface-variant][data-composer-radius-variant]) {
   border: 0 !important;
-  border-radius: 0 0 22px 22px !important;
+  border-radius: 22px !important;
   box-shadow:
     0 10px 28px rgb(var(--ds-bg-rgb) / .24),
     inset 1px 0 rgb(var(--ds-muted-rgb) / .18),
@@ -1223,8 +1275,8 @@ html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerL
   color: currentColor !important;
 }
 
-html[data-dream-skin="active"] :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"]) button:hover,
-html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerLayoutRoot_"], [data-composer-surface-variant][data-composer-radius-variant]) button:not([class~="bg-token-foreground"]):hover {
+html[data-dream-skin="active"] :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"]) button:not(:where([class~="group/composer-attachment"] > .bg-neutral-solid.text-neutral-solid)):hover,
+html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerLayoutRoot_"], [data-composer-surface-variant][data-composer-radius-variant]) button:not([class~="bg-token-foreground"]):not(:where([class~="group/composer-attachment"] > .bg-neutral-solid.text-neutral-solid)):hover {
   color: var(--ds-text) !important;
   background: rgb(var(--ds-accent-rgb) / .10) !important;
 }
@@ -1243,6 +1295,11 @@ html[data-dream-skin="active"] main:is(.main-surface, [data-app-shell-main-surfa
   [class~="pointer-events-none"][class~="-bottom-1"][class~="h-7"][class~="bg-gradient-to-t"][class~="from-surface"][class~="to-transparent"] {
   background: transparent !important;
   background-image: none !important;
+}
+
+html[data-dream-skin="active"] [data-local-conversation-final-assistant="true"][data-ds-part="message"]
+  [data-wide-markdown-block-kind="image"] {
+  max-width: 100%;
 }
 
 /* Native wide blocks escape the prose column with negative inline margins.
@@ -1276,7 +1333,7 @@ html[data-dream-skin="active"] .thread-scroll-container
   border-radius: 18px !important;
   background:
     linear-gradient(135deg, rgb(var(--ds-text-rgb) / .08), transparent 42%),
-    rgb(var(--ds-panel-rgb) / .46) !important;
+    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .46)) !important;
   color: var(--ds-text) !important;
   box-shadow:
     0 10px 28px rgb(var(--ds-bg-rgb) / .18),
@@ -1303,17 +1360,12 @@ html[data-dream-skin="active"] .thread-scroll-container
   border-radius: 14px !important;
   background:
     linear-gradient(135deg, rgb(var(--ds-text-rgb) / .06), transparent 46%),
-    rgb(var(--ds-panel-rgb) / .52) !important;
+    rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .52)) !important;
   color: rgb(var(--ds-text-rgb) / .94) !important;
   box-shadow:
     0 8px 22px rgb(var(--ds-bg-rgb) / .16),
     inset 0 1px rgb(var(--ds-text-rgb) / .12) !important;
   backdrop-filter: blur(18px) saturate(120%) brightness(102%) !important;
-}
-
-html[data-dream-skin="active"] .thread-scroll-container
-  [data-local-conversation-item-target-ids] :is(p, pre, code, samp, kbd, span) {
-  opacity: 1 !important;
 }
 
 /* Search routes ship an opaque sticky band and input surface. Keep the
@@ -1346,13 +1398,54 @@ html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-
   background: transparent !important;
 }
 
+  /* Codex 26.924 utility routes: Projects, Pull Requests and Customize each keep
+     their own full-window opaque surface, so the wallpaper stops at the route
+     edge. These are separate from the chat/home fix above and were never adapted
+     for this shell. Each route hides a different layer, so every anchor below is
+     deliberately narrow: the focus-area child belongs to Projects, while the pane
+     frame and the sticky shell only exist on Pull Requests and Customize. Counted
+     on the live 26.924 renderer, all three anchors match nothing on a conversation
+     route, which is what leaves Chat and Home untouched. Keep them that way — a
+     bare `.bg-surface` reset would also strip dialogs, menus and form cards. */
+html[data-dream-skin="active"] [data-app-shell-focus-area] > .bg-surface {
+  background: transparent !important;
+}
+
+/* 26.930 Settings nests its full-height Electron surface one level deeper.
+   Leave individual settings cards, popovers and inputs painted. */
+html[data-dream-skin="active"] [data-app-shell-focus-area="main"] > div >
+  [class~="h-full"][class~="electron:bg-surface"] {
+  background: transparent !important;
+}
+
+/* Pull Requests stacks its detail pane: pane frame, then section, then the
+   detail container. Clearing only the frame leaves two nested opaque layers. */
+html[data-dream-skin="active"] [data-app-shell-pane-frame],
+html[data-dream-skin="active"] [data-app-shell-pane-frame] .bg-surface {
+  background: transparent !important;
+}
+
+/* The sticky utility header must not re-filter the wallpaper through main's
+   scrim: backdrop blur here produces a visibly darker, blurred horizontal band.
+   The composer is also sticky, so exclude anything that owns one. */
+html[data-dream-skin="active"] [data-app-shell-focus-area] [data-sticky]:not(:has([data-codex-composer-root]))::before {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])
   .app-shell-main-content-frame {
   border-top: 0 !important;
 }
 
+/* Codex 26.924 moved data-app-shell-main-content-top-fade from the fade
+   overlay onto the container that wraps the whole route. Matching the bare
+   attribute therefore hid the thread scroll container and the composer along
+   with it, so every conversation rendered as an empty pane (#415, #414). The
+   attribute form is limited to the childless native overlay; the class forms
+   keep covering builds that still tag the overlay itself. */
 html[data-dream-skin="active"][data-dream-art-wide="true"] main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])
-  :is(.app-shell-main-content-top-fade, [data-app-shell-main-content-top-fade], [class*="_MainContentTopFade_"]) {
+  :is(.app-shell-main-content-top-fade, [data-app-shell-main-content-top-fade]:not(:has(*)), [class*="_MainContentTopFade_"]) {
   display: none !important;
   background: transparent !important;
 }
@@ -1370,7 +1463,7 @@ html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) div:
   padding-top: 28px !important;
   border: 1px solid rgb(var(--ds-muted-rgb) / .16);
   border-bottom: 0;
-  background: rgb(var(--ds-panel-rgb) / .92) !important;
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .92)) !important;
 }
 
 html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) div:has(> .horizontal-scroll-fade-mask .group\/project-selector)::before {
@@ -1425,132 +1518,619 @@ html[data-dream-skin="active"] :is(.composer-surface-chrome, [class*="_ComposerL
 html[data-dream-skin="active"] article,
 html[data-dream-skin="active"] [data-ds-part="message"] { border-radius: 16px; }
 
+/* Current assistant replies use a div instead of the older article surface. */
+html[data-dream-skin="active"] [data-local-conversation-final-assistant="true"][data-ds-part="message"] {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgb(var(--ds-muted-rgb) / .12);
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, .44));
+  box-shadow: 0 8px 24px rgb(var(--ds-bg-rgb) / .10);
+  backdrop-filter: blur(7px) saturate(105%);
+}
+
 @media (max-width: 1120px) {
   html[data-dream-skin="active"]
     main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):has([role="main"])::after { content: none; }
-  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) { --thread-content-max-width: min(940px, calc(100cqw - 30px)) !important; }
-  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child { width: calc(100% - 28px) !important; }
+  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child { width: calc(100% - 28px) !important; }
 }
 
 @media (max-width: 900px) {
-  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child {
+  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child {
     flex-basis: 408px !important;
     min-height: 408px !important;
   }
-  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child {
+  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child {
     height: 232px !important;
     min-height: 232px !important;
   }
-  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child { padding: 0 26px; }
-  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child > div:first-child > div:first-child > div:first-child > div:first-child {
-    width: min(58%, 460px) !important;
-  }
+  html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) > div:first-child:not(:where([class~="group/home-composer-layout"])) > div:first-child > div:first-child > div:first-child { padding: 0 26px; }
   html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) [data-feature="game-source"] { font-size: 18px !important; }
   html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) [data-feature="game-source"]::before { margin-bottom: 7px; font-size: 10px; }
   html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) [data-feature="game-source"]::after { margin-top: 9px; font-size: 11px; }
   html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]) .group\/home-suggestions button { min-height: 112px !important; font-size: 12px !important; }
 }
 
-/* Codex 26.9xx keeps the semantic home anchor but uses ComposerLayoutRoot for
-   the real input surface. The legacy hero sizing rules can resize the first
-   wrapper and push that surface below the viewport, even when an empty
-   game-source node remains in the tree. Let the modern layout own these
-   wrappers whenever its composer root is present. */
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]):has(
-  [class*="_ComposerLayoutRoot_"]
-)
-  > div:first-child,
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]):has(
-  [class*="_ComposerLayoutRoot_"]
-)
-  > div:first-child > div:first-child {
-  height: auto !important;
-  min-height: 0 !important;
-  flex: 0 1 auto !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]):has(
-  [class*="_ComposerLayoutRoot_"]
-)
-  > div:first-child > div:first-child > div:first-child {
-  width: auto !important;
-  max-width: none !important;
-  height: auto !important;
-  min-height: 0 !important;
-  flex: 0 1 auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-html[data-dream-skin="active"] [role="main"]:has([data-testid="home-icon"]):has(
-  [class*="_ComposerLayoutRoot_"]
-)
-  > div:first-child > div:first-child > div:first-child::before {
-  content: none !important;
-}
-
-/* Keep the live thread and composer above the artwork/surface layers. */
-html[data-dream-skin="active"] .thread-scroll-container {
-  z-index: 1;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-html[data-dream-skin="active"]
-  :is(.composer-surface-chrome, [class*="_ComposerLayoutRoot_"], [data-composer-surface-variant][data-composer-radius-variant]) {
-  z-index: 3;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-/* The generic parts are assigned by renderer-inject.js when a future shell
-   keeps the semantic elements but changes their module class names. Keep the
-   same visual contract without changing their native geometry. */
-html[data-dream-skin="active"] [data-ds-part="sidebar"] {
-  background: linear-gradient(180deg,
-    rgb(var(--ds-panel-rgb) / .98),
-    rgb(var(--ds-bg-rgb) / .96)) !important;
-  color: var(--ds-text) !important;
-}
-
-html[data-dream-skin="active"] [data-ds-part="main"] {
-  min-width: 0 !important;
-  min-height: 0 !important;
-  background: var(--ds-bg) !important;
-  color: var(--ds-text) !important;
-}
-
-html[data-dream-skin="active"] [data-ds-part="main"] > * {
-  position: relative;
-  z-index: 1;
-}
-
-html[data-dream-skin="active"] [data-ds-part="header"] {
-  background: rgb(var(--ds-panel-rgb) / .90) !important;
-  border-bottom: 1px solid var(--ds-line) !important;
-  color: var(--ds-text) !important;
-  backdrop-filter: blur(14px) saturate(108%) !important;
-}
-
-html[data-dream-skin="active"] [data-ds-part="composer"] {
-  color: var(--ds-text) !important;
-  background: rgb(var(--ds-panel-rgb) / .94) !important;
-}
-
 @layer dreamskin-accessibility {
   @media (prefers-reduced-motion: reduce) {
+    html[data-dream-skin="active"],
     html[data-dream-skin="active"] *,
     html[data-dream-skin="active"] *::before,
     html[data-dream-skin="active"] *::after {
       scroll-behavior: auto !important;
-      transition-duration: .01ms !important;
+      transition: none !important;
       animation-duration: .01ms !important;
       animation-iteration-count: 1 !important;
     }
+  }
+
+  html[data-dream-skin="active"] [class~="group/composer-attachment"]
+    > button.bg-neutral-solid.text-neutral-solid {
+    color: var(--color-text-neutral-solid) !important;
+  }
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-mode="off"])
+  .thread-scroll-container [data-thread-scroll-footer="true"] > [aria-hidden="true"].pointer-events-none.absolute.bg-surface,
+html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-mode="off"])
+  .thread-scroll-container .pointer-events-none.sticky > [aria-hidden="true"].pointer-events-none.absolute.bg-gradient-to-t.from-surface,
+html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-mode="off"])
+  .thread-scroll-container .pointer-events-none.sticky.bottom-0 > [class*="_fade_"].pointer-events-none.absolute.from-surface:empty {
+  background: transparent !important;
+}
+
+/* Retain the base wallpaper during the brief gap while Codex swaps routes. */
+html[data-dream-skin="active"][data-dream-art-wide="true"]:not([data-dream-task-mode="off"]) body {
+  background-image: var(--dream-skin-art) !important;
+  background-position: var(--ds-art-position) !important;
+  background-size: var(--ds-art-size, cover) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]),
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"] [data-app-shell-header-slot="start"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="ambient"], [data-dream-art-task-mode="ambient"], [data-dream-task-mode="banner"], [data-dream-art-task-mode="banner"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"]::after {
+  content: none;
+}
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]),
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"] [data-app-shell-header-slot="start"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-dream-skin="active"]:is([data-dream-task-mode="full"], [data-dream-art-task-mode="full"])[data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"])):not(:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"])) [data-app-shell-titlebar="true"]::after {
+  content: none;
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]) > header:is(.app-header-tint, [data-app-shell-header-edge-scroll], [data-app-shell-titlebar], [class*="_Header_"]),
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) [data-app-shell-titlebar="true"] [data-app-shell-header-slot="start"] {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-dream-skin="active"][data-dream-art-wide="true"]:has(main:is(.main-surface, [data-app-shell-main-surface], [class*="_MainContentSurface_"]):not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *) [role="main"]) [data-app-shell-titlebar="true"]::after {
+  content: none;
+}
+
+/* Resolved background alpha follows user preference, author alpha, then 70%.
+   Text, icons, switches and interaction-state colors retain their opacity. */
+/* Fixed skins can disagree with the native appearance. Pair native surfaces
+   with the skin foreground in that case; all surfaces use the resolved alpha. */
+html[data-dream-skin="active"]:is([data-dream-shell="light"][data-theme="dark"], [data-dream-shell="dark"][data-theme="light"]) {
+  --color-surface: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, 1));
+  --color-surface-secondary: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, 1));
+  --color-surface-tertiary: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, 1));
+  --color-surface-elevated: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, 1));
+  --color-surface-elevated-secondary: rgb(var(--ds-panel-2-rgb) / var(--ds-upload-panel-alt-alpha, 1));
+  --color-token-dropdown-background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, 1));
+}
+html[data-dream-skin="active"]:is([data-dream-shell="light"][data-theme="dark"], [data-dream-shell="dark"][data-theme="light"])
+  :is([role="menu"], [data-ds-part="dialog"]) {
+  background-color: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha, 1)) !important;
+}
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"] {
+  --ds-immersive-composer-solid: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-surface: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-surface-secondary: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-surface-tertiary: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-surface-elevated: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-surface-elevated-secondary: rgb(var(--ds-panel-2-rgb) / var(--ds-upload-panel-alt-alpha, var(--ds-upload-panel-alpha)));
+  --color-token-dropdown-background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+}
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"]
+  [class~="group/settings"] [class~="rounded-2xl"][class~="border"],
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"] [data-ds-part="dialog"],
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"] [role="menu"] {
+  background-color: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha)) !important;
+}
+
+/* Work and Codex place the same composer body at different depths. Paint the
+   public root once; nested body/action-bar surfaces must not cover its alpha. */
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"] [data-ds-part="composer"] {
+  background: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha)) !important;
+}
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"]
+  [data-ds-part="composer"] [class*="_ComposerLayoutBody_"],
+/* Work 26.1201 drops the underscore class alias; use its semantic body. */
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"]
+  [data-ds-part="composer"] [data-composer-body],
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"]
+  [data-ds-part="composer"] [data-ds-part="composer-toolbar"] {
+  background: transparent !important;
+}
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"] {
+  --color-background-composer: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-background-composer-action-bar: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-background-panel: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+  --color-token-diff-surface: rgb(var(--ds-panel-2-rgb) / var(--ds-upload-panel-alt-alpha, var(--ds-upload-panel-alpha)));
+}
+html[data-dream-skin="active"][style*="--ds-upload-panel-alpha:"] {
+  --color-background-other-user-message: rgb(var(--ds-panel-rgb) / var(--ds-upload-panel-alpha));
+}
+
+/* 26.930 neutral text tokens are consumed inside button labels and Work's
+   composer, beyond the older button-level color rules. Keep them on the skin
+   palette even when native appearance disagrees with a fixed theme. */
+html[data-dream-skin="active"] {
+  --color-text: var(--ds-text);
+  --color-text-primary: var(--ds-text);
+  --color-text-emphasis: var(--ds-text);
+  --color-text-secondary: var(--ds-muted);
+  --color-text-tertiary: var(--ds-muted);
+  --color-text-primary-ghost: var(--ds-text);
+  --color-text-primary-ghost-hover: var(--ds-text);
+  --color-text-secondary-ghost: var(--ds-text);
+  --color-text-secondary-ghost-hover: var(--ds-text);
+  --color-text-toolbar-action: var(--ds-text);
+  --color-text-user-message: var(--ds-text);
+  --color-text-composer-primary: var(--ds-text);
+  --color-text-composer-secondary: var(--ds-text);
+  --color-token-foreground: var(--ds-text);
+  --color-token-text-primary: var(--ds-text);
+  --color-token-text-secondary: var(--ds-muted);
+  --color-token-text-tertiary: var(--ds-muted);
+  --input-placeholder-text-color: var(--ds-muted);
+}
+/* Action labels need full foreground contrast over explicitly translucent art;
+   disabled controls retain native opacity, and colored solid actions keep ink. */
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  :is([data-ds-part="sidebar"], [data-ds-part="header"], [data-ds-part="composer"])
+  button:not(:disabled):not([aria-disabled="true"]):not([data-variant="solid"]) {
+  --color-text-secondary: var(--ds-text);
+  --color-text-tertiary: var(--ds-text);
+}
+html[data-dream-skin="active"] [data-ds-part="sidebar"] nav {
+  --color-text-emphasis: var(--ds-text);
+  --color-text: var(--ds-text);
+  --color-text-secondary: var(--ds-muted);
+  --color-text-tertiary: var(--ds-muted);
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  :is([data-ds-part="sidebar"], [data-ds-part="header"], [data-ds-part="composer"])
+  button:not(:disabled):not([aria-disabled="true"]):not([data-variant="solid"]):not([aria-label="发送"]):not([aria-label="Send"]) {
+  color: var(--ds-text) !important;
+}
+html[data-dream-skin="active"] [data-ds-part="composer"] [contenteditable="true"] {
+  color: var(--ds-text) !important;
+  caret-color: var(--ds-text) !important;
+}
+/* Model and permission labels are actions, including in opaque light skins.
+   Their native tertiary foreground can be too faint on a theme's panel. */
+html[data-dream-skin="active"] [data-ds-part="composer"]
+  button:not(:disabled):not([aria-disabled="true"]) [data-composer-dropdown-foreground] {
+  --color-text-secondary: var(--ds-text);
+  --color-text-tertiary: var(--ds-text);
+  color: var(--ds-text) !important;
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  aside.app-shell-left-panel button:not(:disabled):not([aria-disabled="true"])
+  svg:not([style^="color:"]):not([style*=";color:"]):not([style*="; color:"]) {
+  color: inherit !important;
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  [data-ds-part="composer"] p.placeholder::before {
+  color: var(--ds-text) !important;
+}
+
+/* Portaled menus and syntax surfaces own native appearance tokens. Rebind
+   their neutral text locally as well as at the document root. */
+html[data-dream-skin="active"] :is([role="menu"], [data-ds-part="dialog"], [data-composer-overlay-floating-ui="true"], [data-markdown-copy="code-block"]) {
+  --color-text: var(--ds-text);
+  --color-text-primary: var(--ds-text);
+  --color-text-secondary: var(--ds-muted);
+  --color-text-tertiary: var(--ds-muted);
+  --color-codex-description: var(--ds-muted);
+  --color-token-description-foreground: var(--ds-muted);
+  color: var(--ds-text);
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  :is([role="menu"], [data-ds-part="dialog"], [data-composer-overlay-floating-ui="true"]) {
+  --color-codex-description: var(--ds-text);
+  --color-text-secondary: var(--ds-text);
+  --color-text-tertiary: var(--ds-text);
+}
+/* These native popup families can overlap conversation text. Blur the
+   backdrop of the painted popup, retaining the uploaded background alpha. */
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  :is([role="menu"], [data-ds-part="dialog"], [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="presentation"].pointer-events-auto.w-fit.max-w-full.overflow-hidden.rounded-lg.bg-surface-elevated-secondary) {
+  backdrop-filter: blur(24px) !important;
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"]
+  [data-selected-text-annotation-editor] [data-browser-comment-editor-surface]
+  > .pointer-events-auto.isolate.bg-surface-elevated-secondary {
+  background-color: rgb(var(--ds-panel-2-rgb)) !important;
+}
+@layer dreamskin-community {
+  html[data-dream-skin="active"] [data-ds-part="dialog"][popover]:has(> [data-anchor-positioning]) {
+    backdrop-filter: none !important;
+  }
+}
+html[data-dream-skin="active"] [data-ds-part="dialog"][popover] > [data-anchor-positioning] {
+  backdrop-filter: var(--ds-community-dialog-backdrop-filter, none) !important;
+}
+html[data-dream-skin="active"][data-dream-upload-alpha="true"] [data-ds-part="dialog"][popover] > [data-anchor-positioning] {
+  backdrop-filter: var(--ds-community-dialog-backdrop-filter, blur(24px)) !important;
+}
+html[data-dream-skin="active"] [data-markdown-copy="code-block"] > [data-markdown-copy="exclude"] {
+  background: transparent !important;
+  color: var(--ds-text) !important;
+}
+html[data-dream-skin="active"] [data-markdown-copy="code-block"] {
+  --codeblock-background-color: transparent;
+  background: rgb(var(--ds-panel-2-rgb) / var(--ds-upload-panel-alt-alpha, 1)) !important;
+  border-color: rgb(var(--ds-text-rgb) / .24) !important;
+}
+/* Only the native buttons fade out. Painting their wrapper leaves a rectangle. */
+html[data-dream-skin="active"] [data-markdown-table="true"] [data-block-actions="true"] {
+  background: transparent !important;
+  color: var(--ds-text);
+  --color-text-tertiary: var(--ds-text);
+  box-shadow: none !important;
+}
+html[data-dream-skin="active"] [data-markdown-copy="code-block"] code {
+  color: var(--ds-text) !important;
+}
+
+/* Native 26.930 syntax palettes. Only bridge a native/skin appearance mismatch;
+   matching appearances retain the native code theme without recoloring it. */
+html[data-dream-skin="active"][data-dream-shell="dark"][data-theme="light"] [data-markdown-copy="code-block"] {
+  --color-codex-syntax-keyword: #f8a6c8;
+  --color-codex-syntax-literal: #f1a275;
+  --color-codex-syntax-string: #83d197;
+  --color-codex-syntax-variable: #b897f4;
+  --color-codex-syntax-name: #63a8f8;
+  --color-codex-syntax-attribute: #f9dc78;
+  --color-codex-syntax-comment: #b9b9b9;
+}
+html[data-dream-skin="active"][data-dream-shell="light"][data-theme="dark"] [data-markdown-copy="code-block"] {
+  --color-codex-syntax-keyword: #ab4f7a;
+  --color-codex-syntax-literal: #ac4f23;
+  --color-codex-syntax-string: #3a843f;
+  --color-codex-syntax-variable: #643cae;
+  --color-codex-syntax-name: #1f4e94;
+  --color-codex-syntax-attribute: #b8802b;
+  --color-codex-syntax-comment: #4f4f4f;
+}
+
+/* Table expansion is a fullscreen preview, not a painted dialog card. Keep
+   one themed table surface and honor explicit alpha in its native scrim. */
+/* Native !bg-black/90 is important inside utilities. Override in that same
+   layer: an unlayered important declaration cannot beat a layered one. */
+@layer utilities {
+  html[data-dream-skin="active"] .codex-dialog-overlay:has(~ [role="dialog"] [data-testid="image-preview-dismiss-area"] table) {
+    background: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .9)) !important;
+  }
+  html[data-dream-skin="active"][data-dream-upload-alpha="true"] .codex-dialog-overlay:has(~ [role="dialog"] [data-testid="image-preview-dismiss-area"] table) {
+    backdrop-filter: blur(12px) !important;
+  }
+}
+html[data-dream-skin="active"] [role="dialog"][aria-modal="true"]:has([data-testid="image-preview-dismiss-area"] table) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+html[data-dream-skin="active"] [role="dialog"] [data-testid="image-preview-dismiss-area"] > :has(table) {
+  background: rgb(var(--ds-panel-2-rgb) / var(--ds-upload-panel-alt-alpha, 1)) !important;
+  color: var(--ds-text);
+  border: 1px solid rgb(var(--ds-text-rgb) / .36);
+}
+html[data-dream-skin="active"] [role="dialog"]:has([data-testid="image-preview-dismiss-area"] table) [data-testid="image-preview-dismiss-area"] [class~="bg-inherit"] {
+  background: transparent !important;
+}
+
+html[data-dream-skin="active"][data-dream-appearance~="sidebar"] [data-ds-part="sidebar"] {
+  --ds-user-surface-alpha: var(--ds-sidebar-alpha);
+}
+html[data-dream-skin="active"][data-dream-appearance~="message"] [data-ds-part="message"] {
+  --ds-user-surface-alpha: var(--ds-message-alpha);
+  --ds-upload-panel-alpha: var(--ds-message-alpha);
+  --color-background-other-user-message: rgb(var(--ds-panel-rgb) / var(--ds-message-alpha));
+}
+html[data-dream-skin="active"][data-dream-appearance~="messageFocused"] [data-ds-part="message"]:is(:hover, :focus-within) {
+  --ds-user-surface-alpha: var(--ds-message-focused-alpha);
+  --ds-upload-panel-alpha: var(--ds-message-focused-alpha);
+  --color-background-other-user-message: rgb(var(--ds-panel-rgb) / var(--ds-message-focused-alpha));
+}
+html[data-dream-skin="active"][data-dream-appearance~="composer"] [data-ds-part="composer"] {
+  --ds-user-surface-alpha: var(--ds-composer-alpha);
+}
+html[data-dream-skin="active"][data-dream-appearance~="composerFocused"] [data-ds-part="composer"]:focus-within {
+  --ds-user-surface-alpha: var(--ds-composer-focused-alpha);
+}
+html[data-dream-skin="active"][data-dream-appearance~="menu-alpha"]
+  :is([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+    [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area])) {
+  --ds-user-surface-alpha: var(--ds-menu-override-alpha);
+}
+@layer dreamskin-community {
+  html[data-dream-skin="active"]:where([data-dream-appearance~="sidebar"]) [data-ds-part="sidebar"] {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-sidebar-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="message"]) [data-ds-part="message"] {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="messageFocused"]) [data-ds-part="message"]:where(:hover, :focus-within) {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="message"])
+    :where(.thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):not(:where([data-ds-part="message"] *)) {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="messageFocused"])
+    :where(.thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):not(:where([data-ds-part="message"] *)):where(:hover, :focus-within) {
+    background: rgb(var(--ds-panel-rgb) / var(--ds-message-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="composer"], [data-dream-appearance~="composer-color"]) [data-ds-part="composer"] {
+    background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha))) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="composerFocused"]) [data-ds-part="composer"]:where(:focus-within) {
+    background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"]:where([data-dream-appearance~="menu-alpha"])
+    :where([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+      [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="dialog"].unified-search-dialog :is([cmdk-root], [data-cmdk-root]),
+      [data-tooltip-keyboard-navigation="true"][data-interactive="true"]:is(:has(> .w-90.rounded-xl > .h-toolbar), [aria-label^="https://" i], [aria-label^="http://" i]),
+      [data-radix-popper-content-wrapper] > :is([data-default-side-offset], :has([role="tooltip"][id])):not([data-interactive="true"]),
+      [popover][role="tooltip"][data-anchor-positioning]) {
+    background-color: rgb(var(--ds-panel-rgb) / var(--ds-menu-override-alpha)) !important;
+  }
+}
+html[data-dream-skin="active"]:is([data-dream-appearance~="composer"], [data-dream-appearance~="composer-color"])
+  :is([data-composer-home-utility-bar-position="above"], :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"])) {
+  background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha))) !important;
+}
+html[data-dream-skin="active"][data-dream-appearance~="composerFocused"]
+  :is([data-codex-composer-root]:focus-within [data-composer-home-utility-bar-position="above"],
+    [role="main"]:has([data-testid="home-icon"]):has([data-ds-part="composer"]:focus-within) :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"])) {
+  background: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-focused-alpha)) !important;
+}
+
+@layer dreamskin-appearance {
+  html[data-dream-skin="active"][data-dream-appearance~="text"]
+    :is(body, [data-ds-part="sidebar"], [data-ds-part="main"], [data-ds-part="header"],
+      [data-ds-part="message"], [data-ds-part="composer"], [data-ds-part="dialog"], [role="menu"]) {
+    color: var(--ds-text) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="muted"]
+    :is([data-ds-part="sidebar"], [data-ds-part="main"])
+    :is(time[datetime], .text-secondary, .text-tertiary, .text-codex-description):not(:is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) *) {
+    color: var(--ds-muted) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    body:has([data-ds-part="main"], [data-ds-part="home"]) {
+    background-image: linear-gradient(var(--ds-wallpaper-overlay), var(--ds-wallpaper-overlay)), var(--dream-skin-art) !important;
+    background-position: center, var(--ds-art-position) !important;
+    background-size: 100% 100%, var(--ds-art-size, cover) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed, fixed !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    :is([data-ds-part="main"], [data-ds-part="home"], [data-ds-part="header"],
+      [data-app-shell-titlebar], [data-app-shell-main-titlebar], [data-app-shell-header-slot="start"], [data-app-navigation-rail]) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    :is([data-ds-part="main"], [data-ds-part="home"])::before,
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"]:is(:not([data-dream-task-mode="off"]), :has([data-ds-part="home"]))
+    [data-ds-part="header"]::after {
+    content: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-color"] [data-ds-part="composer"] {
+    background-color: rgb(var(--ds-composer-override-color) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha))) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-color"][data-dream-appearance~="composerFocused"]
+    [data-ds-part="composer"]:focus-within {
+    background-color: rgb(var(--ds-composer-override-color) / var(--ds-composer-focused-alpha)) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-blur"]
+    :is([data-ds-part="composer"], [data-composer-home-utility-bar-position="above"], :is([class*="_homeUtilityBar_"], [class*="_ComposerHomeUtilityBar_"])) {
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-frost"] [data-ds-part="composer"] {
+    position: relative;
+    isolation: isolate;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="composer-frost"] [data-ds-part="composer"]::before {
+    content: "" !important;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    backdrop-filter: var(--ds-composer-override-blur) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"][data-dream-appearance~="composer-frost"]:not([data-dream-task-mode="off"])
+    [data-codex-composer-root][data-composer-placement="thread"] [data-ds-part="composer"] {
+    --ds-composer-frost-tint: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-alpha, var(--ds-upload-panel-alpha)));
+    background-image: linear-gradient(var(--ds-composer-frost-tint), var(--ds-composer-frost-tint)),
+      linear-gradient(var(--ds-wallpaper-overlay), var(--ds-wallpaper-overlay)), var(--dream-skin-art) !important;
+    background-position: center, center, var(--ds-art-position) !important;
+    background-size: 100% 100%, 100% 100%, var(--ds-art-size, cover) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed, fixed, fixed !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"][data-dream-appearance~="composer-frost"][data-dream-appearance~="composerFocused"]:not([data-dream-task-mode="off"])
+    [data-codex-composer-root][data-composer-placement="thread"] [data-ds-part="composer"]:focus-within {
+    --ds-composer-frost-tint: rgb(var(--ds-composer-override-color, var(--ds-panel-rgb)) / var(--ds-composer-focused-alpha));
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="wallpaper"][data-dream-appearance~="composer-frost"]:not([data-dream-task-mode="off"])
+    [data-codex-composer-root][data-composer-placement="thread"] [data-ds-part="composer"]::before {
+    background: inherit;
+    clip-path: border-box;
+    filter: var(--ds-composer-override-blur);
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-color"]
+    :is([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+      [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="dialog"].unified-search-dialog :is([cmdk-root], [data-cmdk-root]),
+      [data-tooltip-keyboard-navigation="true"][data-interactive="true"]:is(:has(> .w-90.rounded-xl > .h-toolbar), [aria-label^="https://" i], [aria-label^="http://" i]),
+      [data-radix-popper-content-wrapper] > :is([data-default-side-offset], :has([role="tooltip"][id])):not([data-interactive="true"]),
+      [popover][role="tooltip"][data-anchor-positioning]) {
+    background-color: rgb(var(--ds-menu-override-color, var(--ds-panel-rgb)) / var(--ds-menu-override-alpha, var(--ds-upload-panel-alpha))) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-alpha"] [data-ds-part="dialog"] {
+    --ds-user-surface-alpha: var(--ds-menu-override-alpha);
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-blur"]
+    :where([role="menu"], [data-ds-part="dialog"], [data-radix-popper-content-wrapper] > [role="listbox"],
+      [data-composer-overlay-floating-ui="true"] > :has(> [data-mention-list-scroll-area]),
+      [role="dialog"].unified-search-dialog :is([cmdk-root], [data-cmdk-root]),
+      [data-tooltip-keyboard-navigation="true"][data-interactive="true"]:is(:has(> .w-90.rounded-xl > .h-toolbar), [aria-label^="https://" i], [aria-label^="http://" i]),
+      [data-radix-popper-content-wrapper] > :is([data-default-side-offset], :has([role="tooltip"][id])):not([data-interactive="true"]),
+      [popover][role="tooltip"][data-anchor-positioning],
+      [data-ds-part="dialog"][popover] > [data-anchor-positioning]) {
+    backdrop-filter: var(--ds-menu-override-blur) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="menu-blur"] [data-ds-part="dialog"][popover]:has(> [data-anchor-positioning]),
+  html[data-dream-skin="active"][data-dream-appearance~="menu-blur"] [role="dialog"].unified-search-dialog {
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"]:is([data-dream-appearance~="menu-color"], [data-dream-appearance~="menu-alpha"])
+    [role="dialog"].unified-search-dialog {
+    background: transparent !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="caret"] [data-ds-part="composer"]
+    :is(textarea, input, [contenteditable="true"], [contenteditable="plaintext-only"], [contenteditable=""]) {
+    caret-color: var(--ds-caret-color) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="message-clear"]:not([data-dream-appearance~="messageFocused"])
+    :is([data-ds-part="message"],
+      .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]),
+  html[data-dream-skin="active"][data-dream-appearance~="message-clear"]
+    :is([data-ds-part="message"],
+      .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):not(:hover, :focus-within),
+  html[data-dream-skin="active"][data-dream-appearance~="message-focused-clear"]
+    :is([data-ds-part="message"],
+      .thread-scroll-container [data-response-annotation-conversation][data-response-annotation-target],
+      .thread-scroll-container [data-local-conversation-item-target-ids]):is(:hover, :focus-within) {
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="border"]
+    :is([data-ds-part="sidebar"], [data-ds-part="main"], [data-ds-part="header"], [data-ds-part="composer"], [data-ds-part="message"], [role="menu"], [data-ds-part="dialog"]) {
+    border-color: var(--ds-line) !important;
+  }
+  html[data-dream-skin="active"][data-dream-appearance~="border"] {
+    --ds-immersive-line: var(--ds-line);
+  }
+}
+html[data-dream-skin="active"][data-dream-appearance~="text"]
+  :is([data-markdown-copy="code-block"], :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) :is(a[href], code)) {
+  --ds-text: var(--ds-base-text);
+  --color-text: var(--ds-base-text);
+  --color-text-primary: var(--ds-base-text);
+  --color-token-text-primary: var(--ds-base-text);
+}
+html[data-dream-skin="active"][data-dream-appearance~="muted"]
+  :is([data-markdown-copy="code-block"], :is([class*="_markdown"], [data-markdown-text-style="assistant-message"]) :is(a[href], code)) {
+  --ds-muted: var(--ds-base-muted);
+  --color-text-secondary: var(--ds-base-muted);
+  --color-text-tertiary: var(--ds-base-muted);
+}
+
+/* Windows 26.930 application-menu chrome already overlays the painted main.
+   The macOS titlebar extension instead paints at y=0, doubling the Windows
+   menu scrim and ending mid-header. Keep only the existing native surfaces.
+   Verified on Gothic Void Crusade; no theme colors/alpha or controls changed. */
+html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+  [data-app-shell-titlebar="true"][data-app-shell-application-menu-bar="true"]::after {
+  content: none !important;
+}
+
+html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+  [data-app-shell-titlebar="true"][data-app-shell-application-menu-bar="true"] [data-app-shell-header-slot="start"] {
+  background: transparent !important;
+}
+
+/* Native inset gutters exposed unpainted wallpaper around the scrim, making
+   a second frame (8px above main, 4px at right/bottom). Fill the native client
+   area; keep the menu height, resize behavior and native titlebar controls. */
+html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+  [data-app-shell-frame="true"][data-app-shell-application-menu-bar="true"] {
+  --app-shell-titlebar-top-inset: 0px !important;
+  --app-shell-page-inline-end-inset: 0px !important;
+  padding: 0 !important;
+}
+
+html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+  [data-app-shell-main-surface],
+html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+  [data-app-shell-workspace-row] > aside.app-shell-left-panel {
+  margin-top: 0 !important;
+}
+
+/* Do not blur the wallpaper a second time through the Windows menu bar. */
+html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+  :is([class~="group/application-menu-top-bar"], [class*="_ApplicationMenuTopBar_"]) {
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* The docked sidebar meets a square main surface. Community surface-radius
+   must not cut holes at this internal seam. Use the native earliest layer
+   so this narrow shell geometry invariant wins over community !important;
+   preserve left corners and exclude overlay/peeking/collapsed sidebars. */
+@layer properties {
+  html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+    [data-app-shell-frame][data-app-shell-sidebar-open="true"][data-app-shell-responsive-sidebar="false"][data-app-shell-docking-peek="false"]
+    [data-app-shell-workspace-row] > aside.app-shell-left-panel {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+}
+
+/* Windows thread messages scroll behind the floating composer. Wide artwork
+   disables shared composer blur, leaving readable message glyphs behind its
+   translucent surface. Restore blur on the single outer input surface only;
+   keep author alpha, text, nested surfaces and Home layout unchanged. */
+@layer utilities {
+  /* Continue the main scrim through the Windows menu strip, without an
+     extra accent-colored horizontal seam. Keep its native height/controls. */
+  html[data-dream-skin="active"][data-codex-os="win32"][data-codex-window-chrome="application-menu"]
+    :is([class~="group/application-menu-top-bar"], [class*="_ApplicationMenuTopBar_"]) {
+    background: rgb(var(--ds-bg-rgb) / var(--ds-upload-bg-alpha, .7)) !important;
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html[data-dream-skin="active"][data-codex-os="win32"]
+    [data-codex-composer-root][data-composer-placement="thread"] [data-ds-part="composer"] {
+    backdrop-filter: blur(16px) saturate(108%) !important;
   }
 }

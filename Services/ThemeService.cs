@@ -12,7 +12,7 @@ public sealed record ThemeDetails(ThemeModel Theme, string ImagePath, bool IsAct
 public sealed class ThemeService
 {
     private static readonly ThemeHotApply DefaultHotApply = new(
-        "Codex 未在 9445 皮肤端口运行；已保存，启动皮肤后生效。",
+        "Codex 未在皮肤端口运行；已保存，启动皮肤后生效。",
         "已热切换到当前 Codex。",
         "热切换未完成，主题已保存：");
 
@@ -65,7 +65,7 @@ public sealed class ThemeService
     public Task<CommandResult> SetPausedAsync(bool paused, CancellationToken ct = default)
     {
         var hot = new ThemeHotApply(
-            "Codex 未在 9445 皮肤端口运行；状态已保存。",
+            "Codex 未在皮肤端口运行；状态已保存。",
             paused ? "当前 Codex 已立即移除皮肤。" : "当前 Codex 已立即恢复皮肤。",
             paused ? "热移除未完成，状态已保存：" : "热恢复未完成，状态已保存：");
         return _runner.RunThemeAsync(string.Join("\r\n", new[]

@@ -7,7 +7,9 @@ const CORE_BACKGROUND_IMAGE_PARTS = new Set(["sidebar", "main", "home"]);
 
 export const SAFE_CSS_PARTS = Object.freeze([
   "root",
+  "nav-rail",
   "sidebar",
+  "sidebar-item",
   "main",
   "header",
   "home",
@@ -15,8 +17,13 @@ export const SAFE_CSS_PARTS = Object.freeze([
   "project-list",
   "thread",
   "message",
+  "code-block",
+  "tool-card",
   "composer",
+  "composer-context",
   "composer-toolbar",
+  "button",
+  "popover",
   "dialog",
 ]);
 
@@ -540,6 +547,9 @@ function compileRuntimeCss(parsed) {
     const runtimeDeclarations = [];
     for (const declaration of declarations) {
       runtimeDeclarations.push(declaration);
+      if (part === "dialog" && declaration.property === "backdrop-filter") {
+        runtimeDeclarations.push({ property: "--ds-community-dialog-backdrop-filter", value: declaration.value });
+      }
       if (
         declaration.property === "background-color"
         && CORE_BACKGROUND_IMAGE_PARTS.has(part)
@@ -560,6 +570,14 @@ function compileRuntimeCss(parsed) {
       .map(({ property, value }) => `    ${property}: ${value} !important;`)
       .join("\n");
     compiledRules.push(`  ${selector} {\n${body}\n  }`);
+
+    // The tagline is the hero's generated text. Keep its responsive defaults
+    // unless the author sets a validated size on the public home-hero part.
+    const taglineSize = part === "home-hero"
+      ? declarations.find(({ property }) => property === "font-size") : null;
+    if (taglineSize) {
+      compiledRules.push(`  ${selector}::after {\n    font-size: ${taglineSize.value} !important;\n  }`);
+    }
 
     if (part === "root") {
       const bodyDeclarations = [];

@@ -7,7 +7,7 @@ namespace CodexDreamSkinManager.Services;
 public sealed class StatusReader
 {
     private const int LogTailBytes = 24 * 1024;
-    private const int Port = 9445;
+    private const int DefaultPort = 9335;
     private readonly string _stateRoot;
 
     public StatusReader()
@@ -28,13 +28,14 @@ public sealed class StatusReader
     {
         var state = ReadState();
         var activeTheme = ReadActiveTheme(out var activeImagePath);
-        var running = state is { Port: Port, InjectorPid: not null and > 0 };
+        var port = state is { Port: > 0 } ? state.Port : DefaultPort;
+        var running = state is { InjectorPid: not null and > 0 };
         var paused = File.Exists(Path.Combine(_stateRoot, "paused"));
         var engineReady = File.Exists(Path.Combine(_stateRoot, "engine", "scripts", "start-dream-skin.ps1"));
 
         return new StatusModel
         {
-            Port = Port,
+            Port = port,
             Running = running,
             Paused = paused,
             EngineReady = engineReady,

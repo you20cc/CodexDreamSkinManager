@@ -14,6 +14,7 @@
                     <Button x:Name="EditThemeButton" Content="编辑主题" Click="OnEditThemeClick" />
                     <Button x:Name="OpenActionsButton" Content="打开操作" Click="OnOpenActionsClick" />
                 </StackPanel>
+                <TextBlock x:Name="StartStatusText" TextWrapping="Wrap" Opacity="0.75" />
             </StackPanel>
 
             <Grid>

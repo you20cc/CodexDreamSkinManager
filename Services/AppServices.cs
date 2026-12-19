@@ -16,7 +16,7 @@ public static class AppServices
             "CodexDreamSkin");
 
         Status = new StatusReader();
-        PowerShell = new PowerShellRunner(windowsRoot, stateRoot);
+        PowerShell = new PowerShellRunner(windowsRoot, stateRoot, 9335);
         Themes = new ThemeService(PowerShell, Status);
         Files = new FileDialogService();
     }

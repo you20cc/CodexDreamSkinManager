@@ -1,8 +1,16 @@
 # Codex Dream Skin Manager
 
+[![English][language-badge]](README.en.md)
+
 > 给 OpenAI Codex 桌面应用换肤的 Windows 管理器 
 
 一个轻量的 Windows 桌面工具，用来给 [Codex](https://openai.com/codex)（OpenAI 的编程助手桌面应用）注入自定义皮肤：换背景图、改配色、定制顶栏/输入框样式，让工作台变成你想要的样子。
+
+## v1.0.2 更新
+
+- 将皮肤引擎更新到 `1.6.0-beta.4`，修复新版 Codex 中「启动皮肤」无反应的问题。
+- 恢复「新聊天」输入框的原生宽度。
+- 改善宽图皮肤从主页切换到任务或项目页时的明暗过渡。
 
 ## 📸 预览
 
@@ -29,24 +37,28 @@
 
 | 项 | 要求 |
 |----|------|
-| 系统 | Windows 10 (1809+) / Windows 11 |
+| 系统 | Windows 10（1809 或更新版本）/ Windows 11，x64 |
 | 目标应用 | [OpenAI Codex](https://openai.com/codex) 桌面应用（Microsoft Store 版） |
-| 运行时 | [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)（x64） |
+| 管理器运行时 | [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)（x64，已装 Desktop Runtime 也可） |
+| 皮肤引擎运行时 | [Node.js](https://nodejs.org/en/download) 22 或更新版本（Windows x64，安装时加入 PATH） |
 
 > 应用已自带 Windows App SDK runtime，无需单独安装。
 
 ## 🚀 零基础使用（无需任何技术知识）
 
-### 第一次使用（3 步搞定）
+### 第一次使用
 
-1. **装 Codex**：从 Microsoft Store 安装 [OpenAI Codex](https://openai.com/codex)（如果还没装）
-2. **下载本工具**：下载发布包（zip），解压，双击 `CodexDreamSkinManager.exe`
-3. **点「安装 / 更新」**：左侧 **「操作与日志」** 页 → 点 **「安装 / 更新」**，把皮肤引擎部署到本机。首次使用必做一次，之后不用再点
+1. 按上表安装官方 Codex 和所需运行时。安装皮肤前先完全退出 Codex。如果旧版皮肤的托盘程序还在运行，也请先退出。
+2. 从 [GitHub Releases](https://github.com/you20cc/CodexDreamSkinManager/releases) 下载 Windows x64 ZIP，完整解压后双击 `CodexDreamSkinManager.exe`。请保留解压后的文件夹结构。
+3. 在「操作与日志」点击「安装 / 更新」，等待安装完成。
+4. 可以直接使用默认主题，也可以在「主题管理」选择内置主题，或新建并保存自己的主题。
+5. 点击「启动皮肤」，管理器会打开 Codex 并应用当前主题。
 
 ### 日常使用
 
 - 点 **「启动皮肤」**：自动打开 Codex 并套上皮肤
 - 去 **「主题管理」**：选背景图、调颜色/位置，点「保存」
+- 升级管理器后，退出 Codex 和皮肤托盘，再点「安装 / 更新」，同步更新已安装的引擎。
 - 不想用了点 **「恢复官方外观」**：一键还原成 Codex 原样
 
 ### 「安装 / 更新」是什么？会不会联网下载？
@@ -79,7 +91,7 @@
 1. 用 VS 打开 `CodexDreamSkinManager.csproj`（或 `.slnx`）
 2. 配置选 **x64 + Release**
 3. 生成（Build）
-4. 输出在 `bin/x64/Release/net8.0-windows10.0.19041.0/win-x64/`，直接运行 `CodexDreamSkinManager.exe`
+4. 在 `bin/x64/Release/net8.0-windows10.0.19041.0/` 中运行 `CodexDreamSkinManager.exe`。如果构建时指定了 `win-x64` 运行时，输出会位于同名子目录。
 
 ## 🧱 技术架构
 
@@ -90,21 +102,21 @@
 └───────────┬─────────────┘
             │ 子进程调用 + 读状态文件
 ┌───────────▼─────────────┐
-│  皮肤引擎（不在本仓库）    │
+│  皮肤引擎（随仓库分发）    │
 │  PowerShell 脚本 +        │  安装/启动/恢复/验证
-│  Node injector (CDP:9445) │  向 Codex 注入 CSS
+│  Node injector (CDP:9335+)│  向 Codex 注入 CSS
 └─────────────────────────┘
 ```
 
 - GUI 只是「操作壳」，真正的皮肤注入由 PowerShell 脚本 + Node injector 完成
-- 端口固定 `9445`（Codex 的 CDP 调试端口）
-- 引擎版本：`1.5.11`
+- 启动默认使用 `9335`，端口占用时由最新引擎自动选择可用端口
+- 引擎版本：`1.6.0-beta.4`
 
 ## 📁 目录结构
 
 ```
-windows/winui/
-├── CodexDreamSkinManager.csproj   # 项目（net8.0-windows + WinAppSDK + self-contained）
+CodexDreamSkinManager/
+├── CodexDreamSkinManager.csproj   # WinUI 3 项目，随包分发 Windows App SDK
 ├── CodexDreamSkinManager.slnx
 ├── app.manifest
 ├── App.xaml / App.xaml.cs          # 应用入口 + 服务初始化
@@ -140,3 +152,5 @@ windows/winui/
 ## 📄 License
 
 本项目使用 [MIT License](LICENSE)。
+
+[language-badge]: https://img.shields.io/badge/Language-English-0969da?style=for-the-badge

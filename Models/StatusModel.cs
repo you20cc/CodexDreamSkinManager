@@ -36,7 +36,7 @@ public sealed class SavedTheme : INotifyPropertyChanged
 /// <summary>完整运行状态快照（对应 Electron 版 getStatus）。</summary>
 public sealed class StatusModel
 {
-    public int Port { get; set; } = 9445;
+    public int Port { get; set; } = 9335;
     public bool Running { get; set; }
     public bool Paused { get; set; }
     public bool EngineReady { get; set; }

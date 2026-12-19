@@ -3,6 +3,7 @@
 }
 
 $script:DreamSkinMaxImageBytes = 10 * 1024 * 1024
+$script:DreamSkinApplyImages = $null
 $script:DreamSkinMaxThemeArchiveBytes = 32 * 1024 * 1024
 $script:DreamSkinMaxThemeArchiveExpandedBytes = 64 * 1024 * 1024
 $script:DreamSkinMaxThemeArchiveEntries = 32
@@ -285,11 +286,12 @@ function Get-DreamSkinValidatedImageMetadata {
   }
   $node = Get-DreamSkinNodeRuntime
   $metadataScript = Join-Path $PSScriptRoot 'image-metadata.mjs'
-  $output = @(& $node.Path $metadataScript '--check' ([System.IO.Path]::GetFullPath($Path)) 2>&1)
-  if ($LASTEXITCODE -ne 0) {
+  $result = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+    $metadataScript, '--check', ([System.IO.Path]::GetFullPath($Path))) -DiscardStderr
+  if ($result.ExitCode -ne 0) {
     throw "Image metadata is invalid or exceeds the 16384px / 50MP safety limit: $Path"
   }
-  try { $metadata = ($output -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
+  try { $metadata = ($result.Output -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
     throw "Image metadata helper returned invalid output: $Path"
   }
   if ($null -eq $metadata -or $null -eq $metadata.width -or $null -eq $metadata.height) {
@@ -315,9 +317,24 @@ function Assert-DreamSkinImageFile {
   if ($length -gt $script:DreamSkinMaxImageBytes) {
     throw 'Theme image exceeds the 10 MiB limit.'
   }
-  if (-not $SkipImageMetadata) {
+  if ($SkipImageMetadata) { return }
+  if ($null -eq $script:DreamSkinApplyImages) {
     Get-DreamSkinValidatedImageMetadata -Path $fullPath
+    return
   }
+  # A single apply validates the same bytes in the preset, snapshot, staging
+  # and active directories. Keep the input read-only across hashing and the
+  # Node check. Never trust a path, timestamp or size as a content identity.
+  Assert-DreamSkinNoReparseComponents -Path $fullPath
+  $stream = [IO.File]::OpenRead($fullPath)
+  try {
+    if ($stream.Length -ne $length) { throw 'Theme image changed during validation.' }
+    $key = $extension + ':' + (Get-FileHash -InputStream $stream -Algorithm SHA256 -ErrorAction Stop).Hash
+    if (-not $script:DreamSkinApplyImages.ContainsKey($key)) {
+      Get-DreamSkinValidatedImageMetadata -Path $fullPath
+      $script:DreamSkinApplyImages[$key] = $true
+    }
+  } finally { $stream.Dispose() }
 }
 
 function Assert-DreamSkinSafeCssFile {
@@ -335,9 +352,9 @@ function Assert-DreamSkinSafeCssFile {
   if (-not (Test-Path -LiteralPath $validator -PathType Leaf)) {
     throw 'Safe CSS validator is missing from the runtime engine.'
   }
-  $output = @(& $node.Path $validator $fullPath 2>&1)
-  if ($LASTEXITCODE -ne 0) {
-    $detail = ($output -join "`n").Trim()
+  $result = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @($validator, $fullPath)
+  if ($result.ExitCode -ne 0) {
+    $detail = ($result.Output -join "`n").Trim()
     throw $(if ($detail) { $detail } else { 'Theme Safe CSS failed validation.' })
   }
 }
@@ -427,11 +444,6 @@ function Normalize-DreamSkinThemeContract {
   if ($null -eq $Theme -or $Theme -is [string] -or $Theme -is [array]) {
     throw 'Theme contract must be a JSON object.'
   }
-  if (-not $Theme.PSObject.Properties['schemaVersion'] -or
-    $null -eq $Theme.PSObject.Properties['schemaVersion'].Value) {
-    # Themes created before the versioned contract are equivalent to v1.
-    $Theme | Add-Member -NotePropertyName schemaVersion -NotePropertyValue 1 -Force
-  }
   if (-not $Theme.PSObject.Properties['id'] -or -not $Theme.PSObject.Properties['id'].Value) {
     $Theme | Add-Member -NotePropertyName id -NotePropertyValue 'custom' -Force
   }
@@ -513,17 +525,10 @@ function Initialize-DreamSkinThemeStore {
   $presetTheme = Join-Path $presetDirectory 'theme.json'
   Assert-DreamSkinNoReparseComponents -Path $presetDirectory
   Assert-DreamSkinNoReparseComponents -Path $presetTheme
-  # Refresh the saved copy on every run (matching macOS seeding) so preset
-  # metadata upgrades — e.g. the #183 appearance pin — reach existing installs.
-  Ensure-DreamSkinManagedDirectory -Path $presetDirectory -Root $paths.Root
   $presetImage = Join-Path $presetDirectory $assetImageName
   Assert-DreamSkinNoReparseComponents -Path $presetImage
-  Copy-Item -LiteralPath $assetImage -Destination $presetImage -Force
-  Assert-DreamSkinNoReparseComponents -Path $presetImage
-  Assert-DreamSkinImageFile -Path $presetImage
-  Assert-DreamSkinNoReparseComponents -Path $presetTheme
-  Copy-Item -LiteralPath (Join-Path $assetRoot 'theme.json') -Destination $presetTheme -Force
-  # Bundled Gothic Void Crusade (same pack as macOS presets/).
+  # Release builds use Gothic as the default as well. Seed its canonical
+  # background.jpg and metadata once, without first writing the asset alias.
   $gothicSource = Join-Path $SkillRoot 'presets\preset-gothic-void-crusade'
   $gothicDirectory = Join-Path $paths.Saved 'preset-gothic-void-crusade'
   $gothicTheme = Join-Path $gothicDirectory 'theme.json'
@@ -531,8 +536,17 @@ function Initialize-DreamSkinThemeStore {
   $gothicSourceImage = Join-Path $gothicSource 'background.jpg'
   Assert-DreamSkinNoReparseComponents -Path $gothicDirectory
   Assert-DreamSkinNoReparseComponents -Path $gothicTheme
-  if ((Test-Path -LiteralPath $gothicSourceTheme -PathType Leaf) -and
-    (Test-Path -LiteralPath $gothicSourceImage -PathType Leaf)) {
+  $hasGothic = (Test-Path -LiteralPath $gothicSourceTheme -PathType Leaf) -and
+    (Test-Path -LiteralPath $gothicSourceImage -PathType Leaf)
+  if ($bundledPresetId -cne 'preset-gothic-void-crusade' -or -not $hasGothic) {
+    Ensure-DreamSkinManagedDirectory -Path $presetDirectory -Root $paths.Root
+    Copy-Item -LiteralPath $assetImage -Destination $presetImage -Force
+    Assert-DreamSkinNoReparseComponents -Path $presetImage
+    Assert-DreamSkinImageFile -Path $presetImage
+    Assert-DreamSkinNoReparseComponents -Path $presetTheme
+    Copy-Item -LiteralPath (Join-Path $assetRoot 'theme.json') -Destination $presetTheme -Force
+  }
+  if ($hasGothic) {
     Ensure-DreamSkinManagedDirectory -Path $gothicDirectory -Root $paths.Root
     $gothicImage = Join-Path $gothicDirectory 'background.jpg'
     Assert-DreamSkinNoReparseComponents -Path $gothicImage
@@ -556,7 +570,9 @@ function Initialize-DreamSkinThemeStore {
     elseif ($activeId -ceq 'preset-gothic-void-crusade' -and
       (Test-Path -LiteralPath $gothicSourceTheme -PathType Leaf)) { $refreshSource = $gothicSource }
     if ($null -ne $refreshSource) {
-      $sourcePack = Read-DreamSkinTheme -ThemeDirectory $refreshSource
+      $sourcePack = if ($refreshSource -eq $assetRoot) { $bundledTheme } else {
+        Read-DreamSkinTheme -ThemeDirectory $refreshSource
+      }
       $sourceJson = Read-DreamSkinUtf8File -Path $sourcePack.ThemePath
       $activeJson = Read-DreamSkinUtf8File -Path $activeTheme
       if ($sourceJson -cne $activeJson) {
@@ -570,14 +586,7 @@ function Initialize-DreamSkinThemeStore {
       }
     }
   }
-  $activePack = Read-DreamSkinTheme -ThemeDirectory $paths.Active
-  $activeJson = Read-DreamSkinUtf8File -Path $activePack.ThemePath
-  try { $activeRaw = $activeJson | ConvertFrom-Json -ErrorAction Stop } catch { $activeRaw = $null }
-  if ($null -ne $activeRaw -and
-    -not $activeRaw.PSObject.Properties['schemaVersion']) {
-    # Migrate pre-schema themes once, preserving their image and all metadata.
-    Write-DreamSkinTheme -ThemeDirectory $paths.Active -Theme $activePack.Theme
-  }
+  $null = Read-DreamSkinTheme -ThemeDirectory $paths.Active
   return $paths
 }
 
@@ -737,7 +746,7 @@ function Get-DreamSkinThemeSemanticFingerprint {
   } finally {
     $themeHasher.Dispose()
   }
-  $imageHash = (Get-FileSha256 -LiteralPath $loaded.ImagePath).ToLowerInvariant()
+  $imageHash = (Get-FileHash -LiteralPath $loaded.ImagePath -Algorithm SHA256).Hash.ToLowerInvariant()
   $combined = $themeHash + "`0" + $imageHash
   $cssPath = Join-Path $loaded.Directory 'theme.css'
   if (Test-Path -LiteralPath $cssPath -PathType Leaf) {
@@ -745,7 +754,7 @@ function Get-DreamSkinThemeSemanticFingerprint {
     if ((Get-Item -LiteralPath $cssPath -Force).Length -gt 256KB) {
       throw 'Saved theme CSS exceeds the 256 KB limit.'
     }
-    $combined += "`0theme.css`0" + (Get-FileSha256 -LiteralPath $cssPath).ToLowerInvariant()
+    $combined += "`0theme.css`0" + (Get-FileHash -LiteralPath $cssPath -Algorithm SHA256).Hash.ToLowerInvariant()
   }
   $licensePath = Join-Path $loaded.Directory 'LICENSE.txt'
   if (Test-Path -LiteralPath $licensePath -PathType Leaf) {
@@ -753,7 +762,7 @@ function Get-DreamSkinThemeSemanticFingerprint {
     if ((Get-Item -LiteralPath $licensePath -Force).Length -gt 64KB) {
       throw 'Saved theme license exceeds the 64 KB limit.'
     }
-    $combined += "`0LICENSE.txt`0" + (Get-FileSha256 -LiteralPath $licensePath).ToLowerInvariant()
+    $combined += "`0LICENSE.txt`0" + (Get-FileHash -LiteralPath $licensePath -Algorithm SHA256).Hash.ToLowerInvariant()
   }
   $combinedBytes = [System.Text.Encoding]::UTF8.GetBytes($combined)
   $combinedHasher = [System.Security.Cryptography.SHA256]::Create()
@@ -930,18 +939,18 @@ function Get-DreamSkinSourceThemeIdentity {
   }
   $sourceTheme.PSObject.Properties.Remove('id')
   $themeHash = Get-DreamSkinCanonicalJsonFingerprint -Value $sourceTheme
-  $imageHash = (Get-FileSha256 -LiteralPath $LoadedTheme.ImagePath).ToLowerInvariant()
+  $imageHash = (Get-FileHash -LiteralPath $LoadedTheme.ImagePath -Algorithm SHA256).Hash.ToLowerInvariant()
   $cssPath = Join-Path $LoadedTheme.Directory 'theme.css'
   $cssIdentity = 'absent'
   if (Test-Path -LiteralPath $cssPath -PathType Leaf) {
     Assert-DreamSkinNoReparseComponents -Path $cssPath
-    $cssIdentity = (Get-FileSha256 -LiteralPath $cssPath).ToLowerInvariant()
+    $cssIdentity = (Get-FileHash -LiteralPath $cssPath -Algorithm SHA256).Hash.ToLowerInvariant()
   }
   $licensePath = Join-Path $LoadedTheme.Directory 'LICENSE.txt'
   $licenseIdentity = 'absent'
   if (Test-Path -LiteralPath $licensePath -PathType Leaf) {
     Assert-DreamSkinNoReparseComponents -Path $licensePath
-    $licenseIdentity = (Get-FileSha256 -LiteralPath $licensePath).ToLowerInvariant()
+    $licenseIdentity = (Get-FileHash -LiteralPath $licensePath -Algorithm SHA256).Hash.ToLowerInvariant()
   }
   $identity = "dreamskin-source-theme-fallback/1`0theme.json`0$themeHash" +
     "`0image`0$imageHash`0theme.css`0$cssIdentity`0LICENSE.txt`0$licenseIdentity"
@@ -977,7 +986,7 @@ function Get-DreamSkinThemeRuntimeContentFingerprint {
   } finally {
     $hasher.Dispose()
   }
-  $imageHash = (Get-FileSha256 -LiteralPath $loaded.ImagePath).ToLowerInvariant()
+  $imageHash = (Get-FileHash -LiteralPath $loaded.ImagePath -Algorithm SHA256).Hash.ToLowerInvariant()
   $cssPath = Join-Path $loaded.Directory 'theme.css'
   $cssIdentity = 'absent'
   if (Test-Path -LiteralPath $cssPath -PathType Leaf) {
@@ -985,7 +994,7 @@ function Get-DreamSkinThemeRuntimeContentFingerprint {
     if ((Get-Item -LiteralPath $cssPath -Force).Length -gt 256KB) {
       throw 'Theme CSS exceeds the 256 KB limit.'
     }
-    $cssIdentity = (Get-FileSha256 -LiteralPath $cssPath).ToLowerInvariant()
+    $cssIdentity = (Get-FileHash -LiteralPath $cssPath -Algorithm SHA256).Hash.ToLowerInvariant()
   }
   $identity = "dreamskin-runtime-theme/1`0theme.json`0$themeHash`0image`0$imageHash`0theme.css`0$cssIdentity"
   $identityBytes = [System.Text.Encoding]::UTF8.GetBytes($identity)
@@ -1797,13 +1806,14 @@ function Import-DreamSkinThemeZip {
     $validatedRoot = Join-Path $workRoot 'validated'
     Ensure-DreamSkinManagedDirectory -Path $validatedRoot -Root $paths.Root
     $clientVersion = (Read-DreamSkinUtf8File -Path $versionPath).Trim()
-    $packageOutput = @(& $node.Path $packageValidator '--source' $sourceRoot '--stage' $validatedRoot `
-      '--platform' 'windows' '--client-version' $clientVersion 2>&1)
-    if ($LASTEXITCODE -ne 0) {
-      $detail = ($packageOutput -join "`n").Trim()
+    $packageResult = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+      $packageValidator, '--source', $sourceRoot, '--stage', $validatedRoot,
+      '--platform', 'windows', '--client-version', $clientVersion) -SeparateStderr
+    if ($packageResult.ExitCode -ne 0) {
+      $detail = (($packageResult.Output + $packageResult.ErrorOutput) -join "`n").Trim()
       throw $(if ($detail) { $detail } else { 'Theme ZIP failed package validation.' })
     }
-    try { $packageInfo = ($packageOutput -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
+    try { $packageInfo = ($packageResult.Output -join "`n") | ConvertFrom-Json -ErrorAction Stop } catch {
       throw 'Theme package validator returned invalid output.'
     }
     if ($packageInfo.format -notin @('official', 'simple')) {
@@ -1832,8 +1842,9 @@ function Import-DreamSkinThemeZip {
     $requestedId = $sourceIdentity.RequestedId
     $injector = Join-Path $PSScriptRoot 'injector.mjs'
     if ($sourceIdentity.SourceIdIsString) {
-      $payloadCheck = @(& $node.Path $injector '--check-payload' '--theme-dir' $sourceRoot 2>&1)
-      if ($LASTEXITCODE -ne 0) {
+      $payloadCheck = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+        $injector, '--check-payload', '--theme-dir', $sourceRoot)
+      if ($payloadCheck.ExitCode -ne 0) {
         throw 'Theme ZIP failed theme.json or image payload validation.'
       }
     }
@@ -1964,8 +1975,9 @@ function Import-DreamSkinThemeZip {
     # Missing/non-string source IDs cannot pass the injector until the stable
     # fallback ID has been written. This private-stage check remains mandatory
     # and completes before any existing saved theme is moved or replaced.
-    $stagedPayloadCheck = @(& $node.Path $injector '--check-payload' '--theme-dir' $publishStage 2>&1)
-    if ($LASTEXITCODE -ne 0) { throw 'Imported theme failed final payload validation.' }
+    $stagedPayloadCheck = Invoke-DreamSkinNative -FilePath $node.Path -ArgumentList @(
+      $injector, '--check-payload', '--theme-dir', $publishStage)
+    if ($stagedPayloadCheck.ExitCode -ne 0) { throw 'Imported theme failed final payload validation.' }
 
     $destination = Join-Path $paths.Saved $id
     $backup = $null

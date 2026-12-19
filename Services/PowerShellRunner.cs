@@ -176,13 +176,16 @@ public sealed class PowerShellRunner
         return new List<string>
         {
             "try {",
+            $"  $hotPort = {_port}",
+            "  $hotStatePath = Join-Path $StateRoot 'state.json'",
+            "  if (Test-Path -LiteralPath $hotStatePath) { try { $hotState = Get-Content -LiteralPath $hotStatePath -Raw | ConvertFrom-Json -ErrorAction Stop; if ($hotState.port) { $hotPort = [int]$hotState.port } } catch {} }",
             "  $hotCodex = Get-DreamSkinCodexInstall",
-            $"  $hotIdentity = Get-DreamSkinVerifiedCdpIdentity -Port {_port} -Codex $hotCodex",
+            "  $hotIdentity = Get-DreamSkinVerifiedCdpIdentity -Port $hotPort -Codex $hotCodex",
             $"  if ($null -eq $hotIdentity) {{ Write-Host {PsString(hot.UnavailableMessage)}; return }}",
             $"  $hotInjector = {PsString(injector)}",
             "  if (-not (Test-Path -LiteralPath $hotInjector)) { throw 'Dream Skin injector is missing.' }",
             "  $hotNode = Get-DreamSkinNodeRuntime",
-            $"  $hotArgs = @($hotInjector, '--once', '--port', '{_port}', '--browser-id', $hotIdentity.BrowserId, '--theme-dir', $paths.Active, '--timeout-ms', '8000')",
+            "  $hotArgs = @($hotInjector, '--once', '--port', \"$hotPort\", '--browser-id', $hotIdentity.BrowserId, '--theme-dir', $paths.Active, '--timeout-ms', '8000')",
             "  $hotResult = Invoke-DreamSkinNative -FilePath $hotNode.Path -ArgumentList $hotArgs",
             "  if ($hotResult.ExitCode -ne 0) {",
             $"    Write-Host ({PsString(hot.FailPrefix)} + (($hotResult.Output | Select-Object -Last 12) -join \"`n\"))",

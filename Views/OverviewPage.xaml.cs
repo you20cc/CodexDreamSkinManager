@@ -29,7 +29,7 @@ public sealed partial class OverviewPage : Page, IStatusPage
     private async void OnStartClick(object sender, RoutedEventArgs e)
     {
         await RunAsync(() => AppServices.PowerShell.RunScriptAsync(
-            "start-dream-skin.ps1", new[] { "-Port", "9445", "-RestartExisting" }));
+            "start-dream-skin.ps1", new[] { "-RestartExisting" }));
     }
 
     private void OnEditThemeClick(object sender, RoutedEventArgs e)
@@ -43,14 +43,28 @@ public sealed partial class OverviewPage : Page, IStatusPage
         SetBusy(true);
         try
         {
-            await action();
+            var result = await action();
+            StartStatusText.Text = result.Ok
+                ? "皮肤启动命令已完成。"
+                : FormatResult(result);
             await RefreshAsync();
         }
-        catch { /* 忽略 */ }
+        catch (Exception ex)
+        {
+            StartStatusText.Text = "启动失败：" + ex.Message;
+        }
         finally
         {
             SetBusy(false);
         }
+    }
+
+    private static string FormatResult(CommandResult result)
+    {
+        var detail = string.IsNullOrWhiteSpace(result.Stderr) ? result.Stdout : result.Stderr;
+        return string.IsNullOrWhiteSpace(detail)
+            ? $"启动失败（退出码 {result.Code}）。"
+            : $"启动失败（退出码 {result.Code}）：{detail.Trim()}";
     }
 
     private void SetBusy(bool busy)

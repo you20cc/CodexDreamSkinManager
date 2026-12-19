@@ -26,10 +26,10 @@ public sealed partial class ActionsPage : Page, IStatusPage
     }
 
     private async void OnInstallClick(object sender, RoutedEventArgs e)
-        => await RunAsync(() => AppServices.PowerShell.RunScriptAsync("install-dream-skin.ps1", new[] { "-Port", "9445" }));
+        => await RunAsync(() => AppServices.PowerShell.RunScriptAsync("install-dream-skin.ps1", Array.Empty<string>()));
 
     private async void OnStartClick(object sender, RoutedEventArgs e)
-        => await RunAsync(() => AppServices.PowerShell.RunScriptAsync("start-dream-skin.ps1", new[] { "-Port", "9445", "-RestartExisting" }));
+        => await RunAsync(() => AppServices.PowerShell.RunScriptAsync("start-dream-skin.ps1", new[] { "-RestartExisting" }));
 
     private async void OnRestartClick(object sender, RoutedEventArgs e)
         => await RunAsync(RestartAsync);
@@ -37,12 +37,12 @@ public sealed partial class ActionsPage : Page, IStatusPage
     private async void OnVerifyClick(object sender, RoutedEventArgs e)
     {
         var screenshot = Path.Combine(Path.GetTempPath(), "codex-dream-skin-gui-verify.png");
-        await RunAsync(() => AppServices.PowerShell.RunScriptAsync("verify-dream-skin.ps1", new[] { "-Port", "9445", "-ScreenshotPath", screenshot }));
+        await RunAsync(() => AppServices.PowerShell.RunScriptAsync("verify-dream-skin.ps1", new[] { "-ScreenshotPath", screenshot }));
     }
 
     private void OnTrayClick(object sender, RoutedEventArgs e)
     {
-        AppServices.PowerShell.RunDetached("tray-dream-skin.ps1", new[] { "-Port", "9445" });
+        AppServices.PowerShell.RunDetached("tray-dream-skin.ps1", Array.Empty<string>());
         OutputBox.Text = "已启动托盘进程。\n" + OutputBox.Text;
     }
 
@@ -55,7 +55,7 @@ public sealed partial class ActionsPage : Page, IStatusPage
     private async void OnRestoreClick(object sender, RoutedEventArgs e)
     {
         if (!await ConfirmAsync("这会恢复官方外观，并在需要时关闭/重启 Codex。继续？")) return;
-        await RunAsync(() => AppServices.PowerShell.RunScriptAsync("restore-dream-skin.ps1", new[] { "-Port", "9445", "-RestoreBaseTheme", "-ForceRestart" }));
+        await RunAsync(() => AppServices.PowerShell.RunScriptAsync("restore-dream-skin.ps1", new[] { "-RestoreBaseTheme", "-ForceRestart" }));
     }
 
     private void OnClearClick(object sender, RoutedEventArgs e) => OutputBox.Text = "";
@@ -64,7 +64,7 @@ public sealed partial class ActionsPage : Page, IStatusPage
     {
         var closed = await AppServices.PowerShell.RunCommonAsync(CloseCodexBody(returnWhenIdle: false));
         if (!closed.Ok) return closed;
-        return await AppServices.PowerShell.RunScriptAsync("start-dream-skin.ps1", new[] { "-Port", "9445" });
+        return await AppServices.PowerShell.RunScriptAsync("start-dream-skin.ps1", Array.Empty<string>());
     }
 
     private async Task RunAsync(Func<Task<CommandResult>> action)
@@ -124,11 +124,14 @@ public sealed partial class ActionsPage : Page, IStatusPage
     {
         var lines = new List<string>
         {
+            "$port = 9335",
+            "$statePath = Join-Path $env:LOCALAPPDATA 'CodexDreamSkin\\state.json'",
+            "if (Test-Path -LiteralPath $statePath) { try { $savedState = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json -ErrorAction Stop; if ($savedState.port) { $port = [int]$savedState.port } } catch {} }",
             "$codex = Get-DreamSkinCodexInstall",
             "$targetPids = New-Object 'System.Collections.Generic.HashSet[int]'",
             "$processes = @(Get-DreamSkinCodexProcesses -Codex $codex)",
             "foreach ($process in $processes) { [void]$targetPids.Add([int]$process.ProcessId) }",
-            "$listeners = @(Get-DreamSkinPortListeners -Port 9445)",
+            "$listeners = @(Get-DreamSkinPortListeners -Port $port)",
             "foreach ($listener in $listeners) {",
             "  $owner = Get-CimInstance Win32_Process -Filter \"ProcessId = $([int]$listener.OwningProcess)\" -ErrorAction SilentlyContinue",
             "  $ownerPath = if ($owner) { Get-DreamSkinProcessExecutablePath -ProcessInfo $owner } else { $null }",
@@ -138,9 +141,9 @@ public sealed partial class ActionsPage : Page, IStatusPage
             "}",
             "if ($targetPids.Count -eq 0) {",
             "  if ($listeners.Count -gt 0) {",
-            "    Write-Host ('Codex is not running, but port 9445 is still occupied by PID(s): ' + (($listeners | ForEach-Object { $_.OwningProcess }) -join ', '))",
+            "    Write-Host ('Codex is not running, but port ' + $port + ' is still occupied by PID(s): ' + (($listeners | ForEach-Object { $_.OwningProcess }) -join ', '))",
             "  } else {",
-            "    Write-Host 'Codex is not running and port 9445 is free.'",
+            "    Write-Host ('Codex is not running and port ' + $port + ' is free.')",
             "  }",
             returnWhenIdle ? "  return" : "  $null = $null",
             "}",
@@ -155,11 +158,11 @@ public sealed partial class ActionsPage : Page, IStatusPage
             "    Stop-Process -Id $pidValue -Force -ErrorAction SilentlyContinue",
             "  }",
             "}",
-            "if (-not (Wait-DreamSkinPortAvailable -Port 9445 -TimeoutSeconds 3)) {",
-            "  $remaining = @(Get-DreamSkinPortListeners -Port 9445)",
-            "  throw ('Port 9445 is still occupied by PID(s): ' + (($remaining | ForEach-Object { $_.OwningProcess }) -join ', '))",
+            "if (-not (Wait-DreamSkinPortAvailable -Port $port -TimeoutSeconds 3)) {",
+            "  $remaining = @(Get-DreamSkinPortListeners -Port $port)",
+            "  throw ('Port ' + $port + ' is still occupied by PID(s): ' + (($remaining | ForEach-Object { $_.OwningProcess }) -join ', '))",
             "}",
-            "Write-Host ('Closed Codex process count: ' + $targetPids.Count + '; port 9445 is free.')",
+            "Write-Host ('Closed Codex process count: ' + $targetPids.Count + '; port ' + $port + ' is free.')",
         };
         return string.Join("\r\n", lines);
     }
